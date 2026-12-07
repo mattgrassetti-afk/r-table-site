@@ -104,8 +104,67 @@
   color: transparent;
 }
 
+@keyframes tarot-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tarot-card-counter-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes tarot-card-reveal {
+  0%, 100% {
+    opacity: 0.045;
+    transform: scale(0.96);
+  }
+  20% {
+    opacity: 0.16;
+    transform: scale(1.015);
+  }
+  32% {
+    opacity: 0.18;
+    transform: scale(1.025);
+  }
+  52% {
+    opacity: 0.055;
+    transform: scale(0.97);
+  }
+}
+
+.tarot-orbit-ring {
+  animation: tarot-orbit-spin 64s linear infinite;
+  will-change: transform;
+}
+
+.tarot-orbit-counter {
+  animation: tarot-card-counter-spin 64s linear infinite;
+  will-change: transform;
+}
+
+.tarot-card-pulse {
+  animation: tarot-card-reveal 32s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .astral-orbit-spin {
+  .astral-orbit-spin,
+  .tarot-orbit-ring,
+  .tarot-orbit-counter,
+  .tarot-card-pulse {
     animation: none !important;
+  }
+
+  .tarot-card-pulse {
+    opacity: 0.12 !important;
   }
 }

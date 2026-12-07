@@ -4,56 +4,54 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { SocialButtons } from "@/components/ui/SocialLinks";
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/campagne", label: "Campagne" },
   { href: "/tools", label: "Fucina" },
-  { href: "/progetti", label: "Mondi Futuri" },
+  { href: "/progetti", label: "Progetti" },
   { href: "/collettivo", label: "La Tavola" },
 ];
 
-export function RTableEmblem({ size = 30 }: { size?: number }) {
+export function RTableEmblem({ size = 32 }: { size?: number }) {
+  const width = Math.round(size * 0.875);
   return (
     <svg
-      width={size}
+      width={width}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 140 160"
       fill="none"
       aria-hidden="true"
-      className="shrink-0"
+      className="shrink-0 transition-transform duration-300 group-hover:scale-105"
     >
-      <circle
-        cx="18"
-        cy="18"
-        r="16"
-        stroke="#38D6C4"
-        strokeOpacity="0.6"
-        strokeWidth="1.2"
-        strokeDasharray="3 4"
-      />
-      <circle
-        cx="18"
-        cy="18"
-        r="12"
-        stroke="#E2B354"
-        strokeOpacity="0.85"
-        strokeWidth="1.2"
+      <defs>
+        <linearGradient
+          id="rtable-symbol-grad"
+          x1="0"
+          y1="0"
+          x2="140"
+          y2="160"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#F3EFE6" />
+          <stop offset="100%" stopColor="#E2B354" />
+        </linearGradient>
+      </defs>
+      <polygon
+        points="0,40 43,15.4 43,144.6 0,120"
+        fill="url(#rtable-symbol-grad)"
       />
       <polygon
-        points="18,6 28,12 28,24 18,30 8,24 8,12"
-        fill="#14182B"
-        stroke="#E2B354"
-        strokeWidth="1.4"
+        points="54,9.1 70,0 140,40 140,120 110.5,136.9 65,91 100,56"
+        fill="url(#rtable-symbol-grad)"
       />
-      <path
-        d="M18 6V18M28 12L18 18M8 12L18 18M18 18V30"
-        stroke="#38D6C4"
-        strokeOpacity="0.7"
-        strokeWidth="1"
+      <polygon points="59,39 77,56 59,73" fill="url(#rtable-symbol-grad)" />
+      <polygon
+        points="59,108 95.5,145.4 70,160 59,153.7"
+        fill="url(#rtable-symbol-grad)"
       />
-      <circle cx="18" cy="18" r="2.2" fill="#E2B354" />
     </svg>
   );
 }
@@ -79,28 +77,23 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-bg-void/80 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Left: Astral Polyhedron Emblem + Cinzel Logotype */}
+          {/* Left: Isolated R-Table Symbol + Cinzel Logotype */}
           <Link
             href="/"
             aria-label="R-Table Home"
             onClick={() => setMobileOpen(false)}
-            className="group inline-flex items-center gap-3"
+            className="group inline-flex items-center gap-3 shrink-0"
           >
-            <RTableEmblem size={32} />
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-xl tracking-[0.08em] text-text-starlight group-hover:text-accent-gold transition-colors leading-none">
-                R-Table
-              </span>
-              <span className="astral-label text-[10px] text-text-mist/75 mt-1 hidden sm:block">
-                Atlante Astrale
-              </span>
-            </div>
+            <RTableEmblem size={34} />
+            <span className="font-display font-bold text-xl tracking-[0.08em] text-text-starlight group-hover:text-accent-gold transition-colors leading-none">
+              R-Table
+            </span>
           </Link>
 
           {/* Center: 5 Navigation Links with Golden Diamond Active Marker */}
           <nav
             aria-label="Navigazione principale"
-            className="hidden md:flex items-center gap-7"
+            className="hidden md:flex items-center gap-5 lg:gap-7"
           >
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -109,7 +102,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-sm tracking-[0.04em] transition-colors ${
+                  className={`relative py-2 text-sm tracking-[0.04em] whitespace-nowrap transition-colors ${
                     active
                       ? "text-text-starlight font-medium"
                       : "text-text-mist hover:text-text-starlight"
@@ -127,17 +120,9 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: YouTube Cyan Outline CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
-            <a
-              href="https://www.youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-accent-aether/60 bg-accent-aether/5 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-accent-aether transition-all duration-200 hover:border-accent-aether hover:bg-accent-aether/15 hover:shadow-[0_0_18px_rgba(56,214,196,0.24)]"
-            >
-              <span>YouTube</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </a>
+          {/* Right: Instagram, YouTube, Tipeee + Mobile Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <SocialButtons variant="header" />
 
             <button
               type="button"
@@ -172,7 +157,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 md:hidden bg-bg-void/95 backdrop-blur-xl flex flex-col"
+            className="fixed inset-0 z-50 md:hidden bg-bg-void flex flex-col"
             style={{
               backgroundImage:
                 "radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.18), rgba(56, 214, 196, 0.08) 45%, #0B0D17 80%)",
@@ -184,7 +169,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center gap-3"
               >
-                <RTableEmblem size={30} />
+                <RTableEmblem size={32} />
                 <span className="font-display font-bold text-xl tracking-[0.08em] text-text-starlight">
                   R-Table
                 </span>
@@ -225,18 +210,10 @@ export function Navbar() {
                 );
               })}
 
-              <div className="pt-6 w-full max-w-xs">
-                <a
-                  href="https://www.youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-lg border border-accent-aether/70 bg-accent-aether/10 px-5 py-3 text-sm font-medium uppercase tracking-[0.12em] text-accent-aether"
-                >
-                  <span>Canale YouTube R-Table</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                </a>
-              </div>
+              <SocialButtons
+                variant="drawer"
+                onNavigate={() => setMobileOpen(false)}
+              />
             </nav>
           </motion.div>
         )}

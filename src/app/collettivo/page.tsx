@@ -4,39 +4,36 @@ import { AstralBackdrop } from "@/components/ui/AstralBackdrop";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import { CelestialDivider } from "@/components/ui/CelestialDivider";
-import {
-  CollectiveContactForm,
-  PressKitPanel,
-} from "@/components/modules/CollectiveContactForm";
+import { CollectiveContactForm } from "@/components/modules/CollectiveContactForm";
 import { collectiveMembers } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "La Tavola — Chi Siamo & Contatti",
   description:
-    "Il manifesto di R-Table, il collettivo intorno al tavolo, il Press Kit ufficiale e il modulo per collaborazioni creative, scuole ed editoria.",
+    "Il manifesto di R-Table, il collettivo intorno al tavolo e il modulo per collaborazioni creative, ospitate ed eventi.",
 };
 
 const MANIFESTO_VALUES = [
   {
-    icon: Sparkles,
-    eyebrow: "Primo Principio",
-    title: "Storie che Restano",
-    description:
-      "Amiamo il fantasy e la fantascienza quando diventano uno specchio di scelte umane, meraviglia e collaborazione tra chi siede allo stesso tavolo.",
-  },
-  {
     icon: Compass,
-    eyebrow: "Secondo Principio",
-    title: "Strumenti che Liberano",
+    eyebrow: "Primo Principio",
+    title: "La Storia al Centro",
     description:
-      "Ogni generatore, scheda o oracolo della nostra Fucina nasce per alleggerire la preparazione e lasciare più spazio all'ascolto e all'improvvisazione.",
+      "Ogni nostro strumento nasce per alleggerire la preparazione e lasciare più spazio alla narrazione, il vero fulcro di ogni bella storia di cui il sistema è al servizio.",
   },
   {
     icon: Feather,
-    eyebrow: "Terzo Principio",
-    title: "Un Tavolo Aperto a Tutti",
+    eyebrow: "Secondo Principio",
+    title: "Accessibilità & Semplicità",
     description:
-      "Portiamo il gioco di ruolo oltre i confini della nicchia: con estetica curata, protocolli di sicurezza chiari e percorsi dedicati a scuole e nuovi lettori.",
+      "Vogliamo rendere il gioco di ruolo accessibile a tutti, semplificare il semplificabile e abbattere ogni barriera inutile tra chi inizia e chi gioca da anni.",
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "Terzo Principio",
+    title: "Giocare per Divertirsi",
+    description:
+      "Ricordiamo sempre a master e giocatori che l'unico vero motivo per cui ci si siede intorno a un tavolo è stare bene insieme e divertirsi.",
   },
 ];
 
@@ -96,18 +93,20 @@ export default function CollettivoPage() {
           </h1>
           <p className="text-text-mist max-w-[65ch] text-base md:text-lg leading-relaxed">
             <strong className="text-text-starlight font-medium">R-Table</strong>{" "}
-            è nato dalla passione condivisa per il gioco di ruolo come forma
-            d&apos;arte narrativa, incontro e artigianato creativo. Oggi siamo un
-            collettivo che unisce regia video, game design, illustrazione e
-            didattica per dare vita a campagne, strumenti gratuiti e libri da
-            giocare.
+            nasce dalla passione condivisa per il gioco di ruolo come incontro,
+            racconto collettivo e divertimento puro. Uniamo regia video, game
+            design e arte visiva per dare vita a campagne, strumenti gratuiti e
+            nuove esperienze al tavolo.
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
         {/* 3 Manifesto Pillars */}
-        <section aria-label="Visione di R-Table" className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <section
+          aria-label="Visione di R-Table"
+          className="grid grid-cols-1 md:grid-cols-3 gap-7"
+        >
           {MANIFESTO_VALUES.map((item) => {
             const Icon = item.icon;
             return (
@@ -142,8 +141,8 @@ export default function CollettivoPage() {
             <p className="astral-label text-accent-gold">I Membri del Gruppo</p>
             <h2 id="membri-heading">Le Voci Intorno alla Tavola</h2>
             <p className="text-text-mist text-base leading-relaxed">
-              Quattro percorsi diversi uniti dalla stessa passione per i mondi
-              immaginari e la cura editoriale.
+              Quattro percorsi diversi uniti dalla stessa passione per le storie
+              condivise, gli strumenti semplici e il piacere di giocare.
             </p>
           </div>
 
@@ -193,27 +192,20 @@ export default function CollettivoPage() {
           </div>
         </section>
 
-        {/* Press Kit & Contact Form */}
+        {/* Full-Width Contact Form & Enlarged Request Type Section */}
         <section id="contatti" className="scroll-mt-24 space-y-10">
           <CelestialDivider label="Contatti & Collaborazioni" />
 
           <div className="space-y-2.5 max-w-2xl">
             <p className="astral-label text-accent-aether">Parliamoci</p>
-            <h2>Scrivici per Collaborazioni, Scuole o Editoria</h2>
+            <h2>Scrivici per Collaborazioni, Ospitate ed Eventi</h2>
             <p className="text-text-mist text-base leading-relaxed">
-              Seleziona il tipo di richiesta per raggiungerci direttamente
-              oppure scarica il Press Kit ufficiale di R-Table.
+              Seleziona il tipo di richiesta più vicino alla tua idea e
+              inviaci un messaggio direttamente al tavolo di R-Table.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5">
-              <PressKitPanel />
-            </div>
-            <div className="lg:col-span-7">
-              <CollectiveContactForm />
-            </div>
-          </div>
+          <CollectiveContactForm />
         </section>
       </div>
     </div>

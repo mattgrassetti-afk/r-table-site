@@ -134,12 +134,12 @@
     "sigil": "shield",
     "title": "Guida alla Sicurezza al Tavolo",
     "shortDescription": "Protocollo chiaro e rispettoso per Sessione Zero: patto narrativo, Linee e Veli, calibrazione del tono e pause condivise.",
-    "description": "Lo strumento che apre ogni campagna di R-Table e ogni laboratorio nelle scuole. Raccoglie in poche pagine chiare e non invasive gli strumenti per costruire fiducia al tavolo, calibrare l'intensità emotiva delle storie e garantire a tutti un'esperienza memorabile.",
+    "description": "Lo strumento che apre ogni campagna e ogni one-shot di R-Table. Raccoglie in poche pagine chiare e non invasive gli strumenti per costruire fiducia al tavolo, calibrare l'intensità emotiva delle storie e garantire a tutti un'esperienza memorabile.",
     "format": "Tabella / Oracolo",
     "type": "download",
     "version": "v2.0",
     "system": "Sistema Agnostico",
-    "credits": "A cura del team educativo R-Table · CC BY-SA 4.0",
+    "credits": "A cura del collettivo R-Table · CC BY-SA 4.0",
     "featured": false,
     "relatedCampaignSlug": "oltre-la-soglia-di-keplero",
     "downloadFileName": "r-table-guida-sicurezza-tavolo-v2.0.pdf",
@@ -148,13 +148,13 @@
       "Bussola della Sessione Zero: genere, tono, temi desiderati e limiti",
       "Scheda Linee e Veli compilabile in forma condivisa o riservata",
       "Segnalini pieghevoli da tavolo per pausa, salto scena e check-in finale",
-      "Appendice dedicata a docenti, bibliotecari e facilitatori"
+      "Appendice dedicata a master, facilitatori e nuovi gruppi di gioco"
     ],
     "sessionGuide": [
       "Dedica 15 minuti all'inizio della campagna per compilare insieme la Bussola della Sessione Zero prima di creare i personaggi.",
       "Spiega che gli strumenti di sicurezza servono sia a proteggere i confini personali, sia a scoprire quali temi appassionano di più il gruppo.",
       "Richiama il protocollo ogni volta che si aggiunge un nuovo giocatore o cambia il registro della storia."
     ],
-    "tags": ["Sessione Zero", "Sicurezza", "Facilitazione", "Scuole"]
+    "tags": ["Sessione Zero", "Sicurezza", "Facilitazione", "Tavolo"]
   }
 ]

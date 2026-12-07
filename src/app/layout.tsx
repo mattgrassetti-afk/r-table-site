@@ -25,7 +25,10 @@ export const metadata: Metadata = {
     default: "R-Table — Mondi di Ruolo, Campagne e Strumenti",
   },
   description:
-    "Collettivo italiano di Giochi di Ruolo tra fantasy e fantascienza: campagne su YouTube, strumenti gratuiti per il tavolo, editoria originale e laboratori educativi.",
+    "Collettivo italiano di Giochi di Ruolo: raccontiamo storie su YouTube, forgiamo strumenti gratuiti per chi gioca e costruiamo nuovi orizzonti narrativi.",
+  icons: {
+    icon: "/logo-symbol.svg",
+  },
 };
 
 export default function RootLayout({

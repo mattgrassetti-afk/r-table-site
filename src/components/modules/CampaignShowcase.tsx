@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { ArrowRight, Compass, Film } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import type { Campaign } from "@/types/content";
+import type { Campaign, CampaignStatus } from "@/types/content";
 
 export interface CampaignShowcaseProps {
   campaigns: Campaign[];
+}
+
+export function getCampaignStatusVariant(status: CampaignStatus) {
+  switch (status) {
+    case "In corso":
+      return "aether-live" as const;
+    case "Conclusa":
+      return "gold-done" as const;
+    case "In arrivo":
+      return "arcane-upcoming" as const;
+  }
 }
 
 export function CampaignShowcase({ campaigns }: CampaignShowcaseProps) {
@@ -12,7 +23,7 @@ export function CampaignShowcase({ campaigns }: CampaignShowcaseProps) {
     <div className="space-y-16 md:space-y-24">
       {campaigns.map((campaign, index) => {
         const isReversed = index % 2 === 1;
-        const isLive = campaign.status === "In corso";
+        const statusVariant = getCampaignStatusVariant(campaign.status);
 
         const glowClass =
           campaign.aura === "gold"
@@ -46,9 +57,7 @@ export function CampaignShowcase({ campaigns }: CampaignShowcaseProps) {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-void/70 via-transparent to-transparent"
               />
               <div className="absolute left-4 top-4 flex items-center gap-2">
-                <Badge variant={isLive ? "aether-live" : "gold-done"}>
-                  {campaign.status}
-                </Badge>
+                <Badge variant={statusVariant}>{campaign.status}</Badge>
               </div>
               <div className="absolute right-4 bottom-4">
                 <span className="astral-label rounded-full border border-border-celestial bg-bg-void/75 px-3 py-1 text-text-starlight backdrop-blur-sm">
@@ -95,7 +104,11 @@ export function CampaignShowcase({ campaigns }: CampaignShowcaseProps) {
                     className="h-4 w-4 text-accent-aether"
                     strokeWidth={1.5}
                   />
-                  <span>{campaign.episodesCount} episodi</span>
+                  <span>
+                    {campaign.episodesCount > 0
+                      ? `${campaign.episodesCount} episodi`
+                      : "Prossimamente"}
+                  </span>
                 </span>
               </div>
 

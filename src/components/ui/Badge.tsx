@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 type BadgeVariant =
   | "aether-live"
   | "gold-done"
+  | "arcane-upcoming"
   | "gold"
   | "aether"
   | "arcane"
@@ -19,6 +20,8 @@ const variantClasses: Record<BadgeVariant, string> = {
     "bg-accent-aether/12 text-accent-aether border-accent-aether/45",
   "gold-done":
     "bg-accent-gold/10 text-accent-gold/80 border-accent-gold/30",
+  "arcane-upcoming":
+    "bg-accent-arcane/16 text-[#D8B4FE] border-accent-arcane/50",
   gold: "bg-accent-gold/14 text-accent-gold border-accent-gold/45",
   aether: "bg-accent-aether/12 text-accent-aether border-accent-aether/40",
   arcane: "bg-accent-arcane/15 text-[#C4B5FD] border-accent-arcane/40",
@@ -44,6 +47,12 @@ export function Badge({
         <span
           aria-hidden="true"
           className="h-1.5 w-1.5 rotate-45 bg-accent-gold/75 shrink-0"
+        />
+      )}
+      {variant === "arcane-upcoming" && (
+        <span
+          aria-hidden="true"
+          className="h-2 w-2 rounded-full border border-[#D8B4FE] bg-[#8B5CF6]/40 shrink-0"
         />
       )}
       {children}

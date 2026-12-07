@@ -8,7 +8,12 @@ import type { Campaign, CampaignStatus } from "@/types/content";
 
 type StatusFilter = "Tutte" | CampaignStatus;
 
-const STATUS_OPTIONS: StatusFilter[] = ["Tutte", "In corso", "Conclusa"];
+const STATUS_OPTIONS: StatusFilter[] = [
+  "Tutte",
+  "In corso",
+  "Conclusa",
+  "In arrivo",
+];
 
 export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("Tutte");
@@ -41,7 +46,7 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
       <ArcaneCard interactive={false} padding="md" className="space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Status Filter */}
-          <div className="lg:col-span-4 space-y-2.5">
+          <div className="lg:col-span-5 space-y-2.5">
             <span className="astral-label text-accent-aether block">
               Stato della Cronaca
             </span>
@@ -68,6 +73,9 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
                     {opt === "In corso" && !active && (
                       <span className="h-1.5 w-1.5 rounded-full bg-accent-aether" />
                     )}
+                    {opt === "In arrivo" && !active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent-arcane" />
+                    )}
                     {opt}
                   </button>
                 );
@@ -76,7 +84,7 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
           </div>
 
           {/* Atmosphere / System Filter */}
-          <div className="lg:col-span-8 space-y-2.5">
+          <div className="lg:col-span-7 space-y-2.5">
             <span className="astral-label text-accent-gold block">
               Atmosfera &amp; Sistema
             </span>

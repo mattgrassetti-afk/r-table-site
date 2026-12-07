@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Compass, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, FileText, Sparkles } from "lucide-react";
 import { AstralBackdrop } from "@/components/ui/AstralBackdrop";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { LiteYouTubeEmbed } from "@/components/modules/LiteYouTubeEmbed";
 
 export interface LatestEpisodeInfo {
+  number: number;
   title: string;
   videoId: string;
   duration: string;
@@ -31,7 +32,7 @@ export function HeroAnimated({
       aria-label="Presentazione R-Table"
       className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-24"
     >
-      {/* Slow-fade Astrolabe & Cosmic Glow */}
+      {/* Slow-fade Tarot Arcana Orbit & Cosmic Glow */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -54,31 +55,30 @@ export function HeroAnimated({
           </p>
 
           <h1 className="text-gold-gradient drop-shadow-[0_4px_24px_rgba(226,179,84,0.16)]">
-            Dove i Mondi Prendono Forma al Tavolo
+            Un tavolo, un master, quattro giocatori, un universo di storie
           </h1>
 
           <p className="mx-auto max-w-[60ch] text-base sm:text-lg md:text-xl text-text-mist font-light leading-relaxed">
             Siamo <strong className="font-medium text-text-starlight">R-Table</strong>:
-            raccontiamo cronache fantasy e fantascientifiche su YouTube,
-            forgiamo strumenti gratuiti per chi gioca e costruiamo nuovi orizzonti
-            tra editoria indipendente e formazione.
+            raccontiamo storie, forgiamo strumenti per chi gioca e costruiamo
+            nuovi orizzonti.
           </p>
         </motion.div>
 
-        {/* Action Buttons */}
+        {/* Action Buttons (Inverted Order & Colors: Campagne Gold Primary, Fucina Aether Secondary) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.32, ease: "easeOut" }}
           className="mt-9 flex flex-wrap items-center justify-center gap-4"
         >
-          <Button href="/tools" variant="primary" size="lg">
-            <Sparkles className="h-4 w-4" strokeWidth={1.5} />
-            Esplora la Fucina
-          </Button>
-          <Button href="/campagne" variant="secondary" size="lg">
+          <Button href="/campagne" variant="primary" size="lg">
             <Compass className="h-4 w-4" strokeWidth={1.5} />
             Scopri le Campagne
+          </Button>
+          <Button href="/tools" variant="secondary" size="lg">
+            <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+            Esplora la Fucina
           </Button>
         </motion.div>
 
@@ -98,13 +98,22 @@ export function HeroAnimated({
                     {latestEpisode.campaignTitle}
                   </span>
                 </div>
-                <Link
-                  href={`/campagne/${latestEpisode.campaignSlug}`}
-                  className="inline-flex items-center gap-1.5 astral-label text-accent-gold hover:text-text-starlight transition-colors"
-                >
-                  <span>Apri la Cronaca</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </Link>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href={`/campagne/${latestEpisode.campaignSlug}/episodi/${latestEpisode.number}`}
+                    className="inline-flex items-center gap-1.5 astral-label text-accent-aether hover:text-text-starlight transition-colors"
+                  >
+                    <FileText className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Scheda Episodio</span>
+                  </Link>
+                  <Link
+                    href={`/campagne/${latestEpisode.campaignSlug}`}
+                    className="inline-flex items-center gap-1.5 astral-label text-accent-gold hover:text-text-starlight transition-colors"
+                  >
+                    <span>Apri la Cronaca</span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </Link>
+                </div>
               </div>
 
               <LiteYouTubeEmbed
@@ -117,7 +126,12 @@ export function HeroAnimated({
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left pt-1">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-semibold text-text-starlight tracking-[0.02em]">
-                    {latestEpisode.title}
+                    <Link
+                      href={`/campagne/${latestEpisode.campaignSlug}/episodi/${latestEpisode.number}`}
+                      className="hover:text-accent-gold transition-colors"
+                    >
+                      {latestEpisode.title}
+                    </Link>
                   </h2>
                   <p className="text-sm text-text-mist mt-1 max-w-[62ch]">
                     {latestEpisode.summary}

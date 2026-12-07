@@ -20,11 +20,13 @@ export default function CampagnePage() {
             <Badge variant="aether">Archivio delle Cronache</Badge>
             <Badge variant="subtle">{campaigns.length} Mondi in Scena</Badge>
           </div>
-          <h1 className="text-gold-gradient max-w-3xl">Le Campagne di R-Table</h1>
-          <p className="text-text-mist max-w-[62ch] text-base md:text-lg leading-relaxed">
-            Ogni campagna è una finestra su un mondo diverso: dal dark fantasy
-            arcano allo spazio misterioso fino all&apos;esplorazione planare,
-            sempre con strumenti scaricabili legati al tavolo.
+          <h1 className="text-gold-gradient text-2xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] sm:whitespace-nowrap">
+            Le Campagne di R-Table
+          </h1>
+          <p className="text-text-mist max-w-[66ch] text-base md:text-lg leading-relaxed">
+            Ogni campagna è una finestra su un mondo diverso: dal dark, al
+            fantasy arcano allo spazio misterioso fino a futuri e orrori
+            incalcolabili.
           </p>
         </div>
       </section>

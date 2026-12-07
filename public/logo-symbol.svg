@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" fill="none">
+  <defs>
+    <linearGradient id="rtable-gold" x1="0" y1="0" x2="140" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3EFE6" />
+      <stop offset="100%" stop-color="#E2B354" />
+    </linearGradient>
+  </defs>
+  <polygon points="0,40 43,15.4 43,144.6 0,120" fill="url(#rtable-gold)" />
+  <polygon points="54,9.1 70,0 140,40 140,120 110.5,136.9 65,91 100,56" fill="url(#rtable-gold)" />
+  <polygon points="59,39 77,56 59,73" fill="url(#rtable-gold)" />
+  <polygon points="59,108 95.5,145.4 70,160 59,153.7" fill="url(#rtable-gold)" />
+</svg>

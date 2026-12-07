@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  Clock,
   Compass,
+  FileText,
   Film,
   Sparkles,
   Users,
@@ -12,6 +14,7 @@ import {
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import { CelestialDivider } from "@/components/ui/CelestialDivider";
+import { getCampaignStatusVariant } from "@/components/modules/CampaignShowcase";
 import { LiteYouTubeEmbed } from "@/components/modules/LiteYouTubeEmbed";
 import { ToolGrid } from "@/components/modules/ToolGrid";
 import {
@@ -53,7 +56,7 @@ export default async function CampaignDetailPage({ params }: PageProps) {
   }
 
   const relatedTools = getToolsForCampaign(campaign.slug);
-  const isLive = campaign.status === "In corso";
+  const statusVariant = getCampaignStatusVariant(campaign.status);
 
   return (
     <div className="space-y-16">
@@ -85,9 +88,7 @@ export default async function CampaignDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <Badge variant={isLive ? "aether-live" : "gold-done"}>
-                  {campaign.status}
-                </Badge>
+                <Badge variant={statusVariant}>{campaign.status}</Badge>
                 <Badge variant="gold">{campaign.chronicleNumber}</Badge>
                 <Badge variant="subtle">{campaign.atmosphere}</Badge>
               </div>
@@ -105,7 +106,11 @@ export default async function CampaignDetailPage({ params }: PageProps) {
                 </span>
                 <span className="inline-flex items-center gap-2 text-text-mist">
                   <Film className="h-4 w-4 text-accent-aether" strokeWidth={1.5} />
-                  <span>{campaign.episodesCount} episodi pubblicati</span>
+                  <span>
+                    {campaign.episodesCount > 0
+                      ? `${campaign.episodesCount} episodi pubblicati`
+                      : "In preparazione — Prossimamente"}
+                  </span>
                 </span>
               </div>
             </div>
@@ -155,39 +160,84 @@ export default async function CampaignDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {campaign.episodes.map((ep) => (
-              <ArcaneCard
-                key={ep.videoId}
-                aura={campaign.aura}
-                padding="md"
-                className="space-y-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="gold">Episodio {ep.number}</Badge>
-                  <span className="text-xs text-text-mist">
-                    {ep.publishedAt} · {ep.duration}
-                  </span>
-                </div>
+          {campaign.episodes.length > 0 ? (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {campaign.episodes.map((ep) => (
+                <ArcaneCard
+                  key={ep.videoId}
+                  aura={campaign.aura}
+                  padding="md"
+                  className="flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant="gold">Episodio {ep.number}</Badge>
+                      <span className="text-xs text-text-mist">
+                        {ep.publishedAt} · {ep.duration}
+                      </span>
+                    </div>
 
-                <LiteYouTubeEmbed
-                  videoId={ep.videoId}
-                  title={ep.title}
-                  chronicleLabel={`${campaign.chronicleNumber} · ${campaign.title}`}
-                  duration={ep.duration}
-                />
+                    <LiteYouTubeEmbed
+                      videoId={ep.videoId}
+                      title={ep.title}
+                      chronicleLabel={`${campaign.chronicleNumber} · ${campaign.title}`}
+                      duration={ep.duration}
+                    />
 
-                <div className="space-y-1.5 pt-1">
-                  <h3 className="font-display text-xl font-semibold text-text-starlight tracking-[0.02em]">
-                    {ep.title}
-                  </h3>
-                  <p className="text-sm text-text-mist leading-relaxed">
-                    {ep.summary}
-                  </p>
-                </div>
-              </ArcaneCard>
-            ))}
-          </div>
+                    <div className="space-y-1.5 pt-1">
+                      <h3 className="font-display text-xl font-semibold text-text-starlight tracking-[0.02em]">
+                        <Link
+                          href={`/campagne/${campaign.slug}/episodi/${ep.number}`}
+                          className="hover:text-accent-gold transition-colors"
+                        >
+                          {ep.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm text-text-mist leading-relaxed">
+                        {ep.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-border-celestial/60 flex items-center justify-between gap-3">
+                    <span className="text-xs text-text-mist">
+                      {ep.locations[0]}
+                    </span>
+                    <Link
+                      href={`/campagne/${campaign.slug}/episodi/${ep.number}`}
+                      className="group/ep inline-flex items-center gap-2 font-display text-xs sm:text-sm font-semibold tracking-[0.05em] text-accent-aether hover:text-text-starlight transition-colors"
+                    >
+                      <FileText className="h-4 w-4" strokeWidth={1.5} />
+                      <span>Apri Scheda Episodio</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/ep:translate-x-1"
+                        strokeWidth={1.5}
+                      />
+                    </Link>
+                  </div>
+                </ArcaneCard>
+              ))}
+            </div>
+          ) : (
+            <ArcaneCard
+              interactive={false}
+              aura="arcane"
+              padding="lg"
+              className="text-center space-y-4"
+            >
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-accent-arcane/50 bg-accent-arcane/15 text-[#D8B4FE] mx-auto">
+                <Clock className="h-5 w-5" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-display text-2xl text-text-starlight">
+                Cronaca in Arrivo
+              </h3>
+              <p className="mx-auto max-w-[54ch] text-sm sm:text-base text-text-mist leading-relaxed">
+                Questa campagna è attualmente in fase di preparazione al tavolo.
+                I primi episodi e le relative schede arriveranno prossimamente su
+                YouTube.
+              </p>
+            </ArcaneCard>
+          )}
         </section>
 
         {/* Strumenti usati in questa cronaca */}

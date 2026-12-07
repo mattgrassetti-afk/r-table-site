@@ -1,4 +1,15 @@
-export type CampaignStatus = "In corso" | "Conclusa";
+export type CampaignStatus = "In corso" | "Conclusa" | "In arrivo";
+
+export interface EpisodeMoment {
+  time?: string;
+  title: string;
+  description: string;
+}
+
+export interface EpisodeCharacter {
+  name: string;
+  role: string;
+}
 
 export interface Episode {
   number: number;
@@ -7,6 +18,11 @@ export interface Episode {
   duration: string;
   publishedAt: string;
   summary: string;
+  synopsisLong: string;
+  keyMoments: EpisodeMoment[];
+  locations: string[];
+  charactersInScene: EpisodeCharacter[];
+  tableNotes: string;
 }
 
 export interface CastMember {
@@ -64,36 +80,40 @@ export interface ToolItem {
   tags: string[];
 }
 
-export type PublicationPhase = "Ideazione" | "Playtest al Tavolo" | "Edizione";
+export type ProjectPhase =
+  | "Ideazione"
+  | "Playtest al Tavolo"
+  | "In Produzione"
+  | "Attivo";
 
-export interface PublicationProject {
+export interface ProjectRoadmapStep {
+  phase: string;
+  title: string;
+  status: "completata" | "in_corso" | "prossima";
+}
+
+export interface ProjectSpec {
+  label: string;
+  value: string;
+}
+
+export interface ProjectItem {
   id: string;
   emblem: string;
+  category: string;
   title: string;
   format: string;
-  phase: PublicationPhase;
+  phase: ProjectPhase;
   progress: number;
   targetRelease: string;
   system: string;
+  aura: "gold" | "aether" | "arcane";
+  featured: boolean;
   summary: string;
+  longDescription: string;
   highlights: string[];
-}
-
-export interface EducationalPath {
-  id: string;
-  emblem: string;
-  title: string;
-  category: string;
-  audience: string;
-  approach: string;
-  duration: string;
-  summary: string;
-  outcomes: string[];
-}
-
-export interface ProjectsData {
-  publications: PublicationProject[];
-  educational: EducationalPath[];
+  roadmap: ProjectRoadmapStep[];
+  specs: ProjectSpec[];
 }
 
 export interface CollectiveMember {

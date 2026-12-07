@@ -4,16 +4,24 @@ import projectsRaw from "@/data/projects.json";
 import type {
   Campaign,
   ToolItem,
-  ProjectsData,
+  ProjectItem,
   CollectiveMember,
 } from "@/types/content";
 
 export const campaigns: Campaign[] = campaignsRaw as Campaign[];
 export const tools: ToolItem[] = toolsRaw as ToolItem[];
-export const projectsData: ProjectsData = projectsRaw as ProjectsData;
+export const projects: ProjectItem[] = projectsRaw as ProjectItem[];
 
 export function getCampaignBySlug(slug: string): Campaign | undefined {
   return campaigns.find((c) => c.slug === slug);
+}
+
+export function getEpisodeFromCampaign(campaignSlug: string, episodeNumber: number) {
+  const campaign = getCampaignBySlug(campaignSlug);
+  if (!campaign) return undefined;
+  const episode = campaign.episodes.find((ep) => ep.number === episodeNumber);
+  if (!episode) return undefined;
+  return { campaign, episode };
 }
 
 export function getToolBySlug(slug: string): ToolItem | undefined {
@@ -26,6 +34,14 @@ export function getFeaturedTools(): ToolItem[] {
 
 export function getToolsForCampaign(campaignSlug: string): ToolItem[] {
   return tools.filter((t) => t.relatedCampaignSlug === campaignSlug);
+}
+
+export function getProjectById(id: string): ProjectItem | undefined {
+  return projects.find((p) => p.id === id);
+}
+
+export function getFeaturedProjects(): ProjectItem[] {
+  return projects.filter((p) => p.featured);
 }
 
 export function getLatestEpisode() {
@@ -49,32 +65,32 @@ export const collectiveMembers: CollectiveMember[] = [
     id: "marco-bellini",
     constellation: "Prima Stella",
     name: "Marco Bellini",
-    tableRole: "Game Master & Architetto di Mondi",
+    tableRole: "Game Master & Narratore",
     specialties: ["Dark Fantasy", "Regia Actual Play", "Worldbuilding"],
-    bio: "Intreccia cronache corali e ambientazioni dense di mistero. Cura la direzione creativa delle campagne YouTube e guida il playtest della linea editoriale di R-Table.",
+    bio: "Intreccia cronache corali e ambientazioni dense di mistero. Cura la direzione narrativa delle campagne su YouTube e guida il playtest dei moduli originali R-Table.",
   },
   {
     id: "elena-gatti",
     constellation: "Seconda Stella",
     name: "Elena Gatti",
-    tableRole: "Direttrice Editoriale & Facilitatrice",
-    specialties: ["Science-Fantasy", "Scuole & Biblioteche", "Editing Narrativo"],
-    bio: "Trasforma le intuizioni nate al tavolo in volumi curati e laboratori educativi. Porta in ogni storia ritmo, cura umana e attenzione ai protocolli di sicurezza.",
+    tableRole: "Game Design & Facilitazione",
+    specialties: ["Science-Fantasy", "Sistemi Leggeri", "Ritmo al Tavolo"],
+    bio: "Trasforma le intuizioni nate in sessione in regole essenziali e avventure pronte da giocare, mettendo sempre al centro l'ascolto e il divertimento al tavolo.",
   },
   {
     id: "davide-neri",
     constellation: "Terza Stella",
     name: "Davide Neri",
-    tableRole: "Artigiano della Fucina & Sound Designer",
+    tableRole: "Artigiano della Fucina & Sound Design",
     specialties: ["Space Opera", "Strumenti Interattivi", "Paesaggi Sonori"],
-    bio: "Forgia gli strumenti web gratuiti di R-Table e scolpisce le atmosfere sonore delle nostre puntate. Ama la fantascienza misteriosa e le interfacce che spariscono davanti alla storia.",
+    bio: "Sviluppa gli strumenti web gratuiti della Fucina e scolpisce le atmosfere sonore delle puntate. Ama le interfacce semplici che spariscono davanti alla storia.",
   },
   {
     id: "chiara-ferraro",
     constellation: "Quarta Stella",
     name: "Chiara Ferraro",
-    tableRole: "Art Director & Cartografa Astrale",
-    specialties: ["Illustrazione Editoriale", "Mappe & Schede", "Impaginazione"],
-    bio: "Disegna le mappe, gli emblemi e l'identità visiva di R-Table, fondendo l'eleganza dei vecchi atlanti celesti con la pulizia della grafica contemporanea.",
+    tableRole: "Art Direction & Visual Design",
+    specialties: ["Illustrazione", "Mappe & Schede", "Grafica di Tavolo"],
+    bio: "Disegna le mappe, gli emblemi e l'identità visiva di R-Table, unendo il fascino degli atlanti fantastici alla chiarezza necessaria per giocare subito.",
   },
 ];
