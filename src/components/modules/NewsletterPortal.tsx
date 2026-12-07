@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { SocialButtons } from "@/components/ui/SocialLinks";
+import { tavola } from "@/lib/data";
 
 export function NewsletterPortal() {
   return (
@@ -27,20 +28,18 @@ export function NewsletterPortal() {
         <div className="relative z-10 space-y-5">
           <div className="inline-flex items-center gap-2 astral-label text-accent-aether">
             <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Siediti Intorno al Tavolo</span>
+            <span>{tavola.home.portalEyebrow}</span>
           </div>
 
           <h2
             id="seguici-contribuisci-heading"
             className="text-gold-gradient mx-auto max-w-xl"
           >
-            Seguici &amp; Contribuisci
+            {tavola.home.portalTitle}
           </h2>
 
           <p className="mx-auto max-w-[56ch] text-sm sm:text-base text-text-mist leading-relaxed">
-            Scopri il dietro le quinte su Instagram, guarda tutte le nostre
-            campagne su YouTube e aiutaci a far crescere strumenti e nuove
-            storie su Tipeee.
+            {tavola.home.portalDescription}
           </p>
 
           <SocialButtons variant="portal" />

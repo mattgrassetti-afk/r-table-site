@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Compass, Feather, Sparkles } from "lucide-react";
+import { Compass, Feather, ScrollText, Shield, Sparkles, Users } from "lucide-react";
 import { AstralBackdrop } from "@/components/ui/AstralBackdrop";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import { CelestialDivider } from "@/components/ui/CelestialDivider";
 import { CollectiveContactForm } from "@/components/modules/CollectiveContactForm";
-import { collectiveMembers } from "@/lib/data";
+import { collectiveMembers, tavola } from "@/lib/data";
+import type { ManifestoIconName } from "@/types/content";
 
 export const metadata: Metadata = {
   title: "La Tavola — Chi Siamo & Contatti",
@@ -13,29 +14,23 @@ export const metadata: Metadata = {
     "Il manifesto di R-Table, il collettivo intorno al tavolo e il modulo per collaborazioni creative, ospitate ed eventi.",
 };
 
-const MANIFESTO_VALUES = [
-  {
-    icon: Compass,
-    eyebrow: "Primo Principio",
-    title: "La Storia al Centro",
-    description:
-      "Ogni nostro strumento nasce per alleggerire la preparazione e lasciare più spazio alla narrazione, il vero fulcro di ogni bella storia di cui il sistema è al servizio.",
-  },
-  {
-    icon: Feather,
-    eyebrow: "Secondo Principio",
-    title: "Accessibilità & Semplicità",
-    description:
-      "Vogliamo rendere il gioco di ruolo accessibile a tutti, semplificare il semplificabile e abbattere ogni barriera inutile tra chi inizia e chi gioca da anni.",
-  },
-  {
-    icon: Sparkles,
-    eyebrow: "Terzo Principio",
-    title: "Giocare per Divertirsi",
-    description:
-      "Ricordiamo sempre a master e giocatori che l'unico vero motivo per cui ci si siede intorno a un tavolo è stare bene insieme e divertirsi.",
-  },
-];
+function getManifestoIcon(icon: ManifestoIconName) {
+  switch (icon) {
+    case "compass":
+      return Compass;
+    case "feather":
+      return Feather;
+    case "users":
+      return Users;
+    case "scroll":
+      return ScrollText;
+    case "shield":
+      return Shield;
+    case "sparkles":
+    default:
+      return Sparkles;
+  }
+}
 
 function MemberAstralMedallion({
   initials,
@@ -85,33 +80,35 @@ export default function CollettivoPage() {
         <AstralBackdrop variant="section" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="gold">La Tavola · Chi Siamo</Badge>
-            <Badge variant="aether">Collettivo GDR Italiano</Badge>
+            {tavola.hero.badges.map((badge, idx) => (
+              <Badge key={idx} variant={idx % 2 === 0 ? "gold" : "aether"}>
+                {badge}
+              </Badge>
+            ))}
           </div>
           <h1 className="text-gold-gradient max-w-4xl">
-            Intorno a un Tavolo Nascono Mondi Interi
+            {tavola.hero.title}
           </h1>
           <p className="text-text-mist max-w-[65ch] text-base md:text-lg leading-relaxed">
-            <strong className="text-text-starlight font-medium">R-Table</strong>{" "}
-            nasce dalla passione condivisa per il gioco di ruolo come incontro,
-            racconto collettivo e divertimento puro. Uniamo regia video, game
-            design e arte visiva per dare vita a campagne, strumenti gratuiti e
-            nuove esperienze al tavolo.
+            <strong className="text-text-starlight font-medium">
+              {tavola.hero.introPrefix}
+            </strong>{" "}
+            {tavola.hero.introSuffix}
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* 3 Manifesto Pillars */}
+        {/* Manifesto Pillars */}
         <section
           aria-label="Visione di R-Table"
           className="grid grid-cols-1 md:grid-cols-3 gap-7"
         >
-          {MANIFESTO_VALUES.map((item) => {
-            const Icon = item.icon;
+          {tavola.manifestoValues.map((item, idx) => {
+            const Icon = getManifestoIcon(item.icon);
             return (
               <ArcaneCard
-                key={item.title}
+                key={`${item.title}-${idx}`}
                 aura="gold"
                 padding="md"
                 className="space-y-4"
@@ -135,14 +132,15 @@ export default function CollettivoPage() {
 
         {/* Collective Members */}
         <section aria-labelledby="membri-heading" className="space-y-10">
-          <CelestialDivider label="La Compagnia" />
+          <CelestialDivider label={tavola.membersSection.dividerLabel} />
 
           <div className="space-y-2.5 max-w-2xl">
-            <p className="astral-label text-accent-gold">I Membri del Gruppo</p>
-            <h2 id="membri-heading">Le Voci Intorno alla Tavola</h2>
+            <p className="astral-label text-accent-gold">
+              {tavola.membersSection.eyebrow}
+            </p>
+            <h2 id="membri-heading">{tavola.membersSection.title}</h2>
             <p className="text-text-mist text-base leading-relaxed">
-              Quattro percorsi diversi uniti dalla stessa passione per le storie
-              condivise, gli strumenti semplici e il piacere di giocare.
+              {tavola.membersSection.description}
             </p>
           </div>
 
@@ -150,8 +148,10 @@ export default function CollettivoPage() {
             {collectiveMembers.map((member, index) => {
               const initials = member.name
                 .split(" ")
+                .filter(Boolean)
                 .map((part) => part[0])
-                .join("");
+                .join("")
+                .slice(0, 3);
 
               return (
                 <ArcaneCard
@@ -194,14 +194,15 @@ export default function CollettivoPage() {
 
         {/* Full-Width Contact Form & Enlarged Request Type Section */}
         <section id="contatti" className="scroll-mt-24 space-y-10">
-          <CelestialDivider label="Contatti & Collaborazioni" />
+          <CelestialDivider label={tavola.contactSection.dividerLabel} />
 
           <div className="space-y-2.5 max-w-2xl">
-            <p className="astral-label text-accent-aether">Parliamoci</p>
-            <h2>Scrivici per Collaborazioni, Ospitate ed Eventi</h2>
+            <p className="astral-label text-accent-aether">
+              {tavola.contactSection.eyebrow}
+            </p>
+            <h2>{tavola.contactSection.title}</h2>
             <p className="text-text-mist text-base leading-relaxed">
-              Seleziona il tipo di richiesta più vicino alla tua idea e
-              inviaci un messaggio direttamente al tavolo di R-Table.
+              {tavola.contactSection.description}
             </p>
           </div>
 

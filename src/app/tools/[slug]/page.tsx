@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BookOpen,
   Compass,
+  ExternalLink,
   Film,
   Sparkles,
 } from "lucide-react";
@@ -13,9 +14,15 @@ import { AstralBackdrop } from "@/components/ui/AstralBackdrop";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import { CelestialDivider } from "@/components/ui/CelestialDivider";
+import { getCampaignStatusVariant } from "@/components/modules/CampaignShowcase";
 import { NpcGenerator } from "@/components/modules/NpcGenerator";
 import { ToolDownloadPanel } from "@/components/modules/ToolDownloadPanel";
-import { getCampaignBySlug, getToolBySlug, tools } from "@/lib/data";
+import {
+  campaignTaxonomy,
+  getCampaignBySlug,
+  getToolBySlug,
+  tools,
+} from "@/lib/data";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -108,12 +115,57 @@ export default async function ToolDetailPage({ params }: PageProps) {
           {tool.type === "interactive" &&
           tool.slug === "generatore-png-rapidi" ? (
             <NpcGenerator />
+          ) : tool.type === "interactive" ? (
+            <ArcaneCard
+              interactive={false}
+              aura="aether"
+              padding="lg"
+              className="space-y-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-celestial/70 pb-4">
+                <div className="flex items-center gap-2.5 astral-label text-accent-aether">
+                  <Sparkles className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Web Tool Interattivo · {tool.version}</span>
+                </div>
+                {tool.interactiveUrl && (
+                  <a
+                    href={tool.interactiveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-gold text-bg-void font-display font-semibold tracking-[0.05em] px-4 py-2 text-xs sm:text-sm hover:bg-[#ecc065] transition-colors"
+                  >
+                    <span>Apri Strumento</span>
+                    <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
+                  </a>
+                )}
+              </div>
+              <p className="text-sm sm:text-base text-text-mist leading-relaxed">
+                {tool.shortDescription}
+              </p>
+              {tool.includedContents && tool.includedContents.length > 0 && (
+                <ul className="space-y-2 pt-2">
+                  {tool.includedContents.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm text-text-starlight/90"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 rotate-45 bg-accent-aether shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </ArcaneCard>
           ) : (
             <ToolDownloadPanel
               title={tool.title}
               fileName={tool.downloadFileName ?? `${tool.slug}.pdf`}
               fileSize={tool.fileSize ?? "1.2 MB (PDF A4)"}
               version={tool.version}
+              downloadUrl={tool.downloadUrl}
               includedContents={tool.includedContents ?? []}
             />
           )}
@@ -165,11 +217,10 @@ export default async function ToolDetailPage({ params }: PageProps) {
                   <span>Usato in Questa Cronaca</span>
                 </div>
                 <Badge
-                  variant={
-                    relatedCampaign.status === "In corso"
-                      ? "aether-live"
-                      : "gold-done"
-                  }
+                  variant={getCampaignStatusVariant(
+                    relatedCampaign.status,
+                    campaignTaxonomy.statuses
+                  )}
                 >
                   {relatedCampaign.status}
                 </Badge>

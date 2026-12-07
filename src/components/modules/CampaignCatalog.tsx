@@ -3,35 +3,86 @@
 import { useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
-import { CampaignShowcase } from "@/components/modules/CampaignShowcase";
-import type { Campaign, CampaignStatus } from "@/types/content";
+import {
+  CampaignShowcase,
+  getCampaignStatusVariant,
+} from "@/components/modules/CampaignShowcase";
+import type {
+  Campaign,
+  CampaignStatus,
+  CampaignTaxonomy,
+} from "@/types/content";
 
 type StatusFilter = "Tutte" | CampaignStatus;
 
-const STATUS_OPTIONS: StatusFilter[] = [
-  "Tutte",
-  "In corso",
-  "Conclusa",
-  "In arrivo",
-];
+const DEFAULT_TAXONOMY: CampaignTaxonomy = {
+  statuses: [
+    { label: "In corso", variant: "aether-live" },
+    { label: "Conclusa", variant: "gold-done" },
+    { label: "In arrivo", variant: "arcane-upcoming" },
+  ],
+  atmosphereSystemTags: [],
+};
 
-export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
+export function getCampaignAtmosphereTags(campaign: Campaign): string[] {
+  const customTags = Array.isArray(campaign.atmosphereSystemTags)
+    ? campaign.atmosphereSystemTags.map((t) => t.trim()).filter(Boolean)
+    : [];
+  const combined = `${campaign.atmosphere} · ${campaign.system}`.trim();
+  if (customTags.length > 0) {
+    return Array.from(new Set(customTags));
+  }
+  return combined ? [combined] : [];
+}
+
+export function CampaignCatalog({
+  campaigns,
+  taxonomy = DEFAULT_TAXONOMY,
+}: {
+  campaigns: Campaign[];
+  taxonomy?: CampaignTaxonomy;
+}) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("Tutte");
   const [systemFilter, setSystemFilter] = useState<string>("Tutti");
 
+  const statusOptions = useMemo(() => {
+    const labels = taxonomy.statuses.map((s) => s.label);
+    for (const c of campaigns) {
+      if (c.status && !labels.includes(c.status)) {
+        labels.push(c.status);
+      }
+    }
+    return ["Tutte", ...labels];
+  }, [campaigns, taxonomy.statuses]);
+
   const systems = useMemo(() => {
-    const unique = Array.from(
-      new Set(campaigns.map((c) => `${c.atmosphere} · ${c.system}`))
-    );
-    return ["Tutti", ...unique];
-  }, [campaigns]);
+    const ordered = new Set<string>();
+    for (const tag of taxonomy.atmosphereSystemTags || []) {
+      const clean = tag.trim();
+      if (clean) ordered.add(clean);
+    }
+    for (const c of campaigns) {
+      for (const tag of getCampaignAtmosphereTags(c)) {
+        ordered.add(tag);
+      }
+    }
+    return ["Tutti", ...Array.from(ordered)];
+  }, [campaigns, taxonomy.atmosphereSystemTags]);
 
   const filtered = useMemo(() => {
     return campaigns.filter((c) => {
       const matchStatus = statusFilter === "Tutte" || c.status === statusFilter;
-      const key = `${c.atmosphere} · ${c.system}`;
-      const matchSystem = systemFilter === "Tutti" || key === systemFilter;
-      return matchStatus && matchSystem;
+      if (!matchStatus) return false;
+      if (systemFilter === "Tutti") return true;
+
+      const campaignTags = getCampaignAtmosphereTags(c);
+      const combined = `${c.atmosphere} · ${c.system}`;
+      return (
+        campaignTags.includes(systemFilter) ||
+        combined === systemFilter ||
+        c.atmosphere === systemFilter ||
+        c.system === systemFilter
+      );
     });
   }, [campaigns, statusFilter, systemFilter]);
 
@@ -55,8 +106,12 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
               role="tablist"
               aria-label="Filtra per stato"
             >
-              {STATUS_OPTIONS.map((opt) => {
+              {statusOptions.map((opt) => {
                 const active = statusFilter === opt;
+                const variant =
+                  opt === "Tutte"
+                    ? "subtle"
+                    : getCampaignStatusVariant(opt, taxonomy.statuses);
                 return (
                   <button
                     key={opt}
@@ -70,11 +125,16 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
                         : "border-border-celestial bg-bg-void/60 text-text-mist hover:border-accent-aether/55 hover:text-text-starlight"
                     }`}
                   >
-                    {opt === "In corso" && !active && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent-aether" />
-                    )}
-                    {opt === "In arrivo" && !active && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent-arcane" />
+                    {opt !== "Tutte" && !active && (
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          variant === "aether-live" || variant === "aether"
+                            ? "bg-accent-aether"
+                            : variant === "arcane-upcoming" || variant === "arcane"
+                            ? "bg-accent-arcane"
+                            : "bg-accent-gold"
+                        }`}
+                      />
                     )}
                     {opt}
                   </button>
@@ -138,14 +198,22 @@ export function CampaignCatalog({ campaigns }: { campaigns: Campaign[] }) {
 
       {/* Wide Visual Showcase */}
       {filtered.length > 0 ? (
-        <CampaignShowcase campaigns={filtered} />
+        <CampaignShowcase
+          campaigns={filtered}
+          statusOptions={taxonomy.statuses}
+        />
       ) : (
-        <ArcaneCard interactive={false} padding="lg" className="text-center space-y-4">
+        <ArcaneCard
+          interactive={false}
+          padding="lg"
+          className="text-center space-y-4"
+        >
           <h3 className="font-display text-2xl text-text-starlight">
             Nessuna cronaca risponde a questa costellazione di filtri
           </h3>
           <p className="text-sm text-text-mist">
-            Prova a cambiare stato o atmosfera per esplorare tutte le campagne di R-Table.
+            Prova a cambiare stato o atmosfera per esplorare tutte le campagne
+            di R-Table.
           </p>
           <button
             type="button"

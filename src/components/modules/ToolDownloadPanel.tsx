@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Download, ScrollText } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, ScrollText } from "lucide-react";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Button } from "@/components/ui/Button";
 
@@ -10,6 +10,7 @@ export interface ToolDownloadPanelProps {
   fileName: string;
   fileSize: string;
   version: string;
+  downloadUrl?: string;
   includedContents: string[];
 }
 
@@ -18,9 +19,15 @@ export function ToolDownloadPanel({
   fileName,
   fileSize,
   version,
+  downloadUrl,
   includedContents,
 }: ToolDownloadPanelProps) {
   const [downloaded, setDownloaded] = useState(false);
+
+  const cleanUrl = downloadUrl?.trim();
+  const isExternalUrl = Boolean(
+    cleanUrl && /^https?:\/\//i.test(cleanUrl)
+  );
 
   const handleSimulatedDownload = () => {
     setDownloaded(true);
@@ -55,27 +62,45 @@ export function ToolDownloadPanel({
             </p>
           </div>
 
-          <Button
-            variant="primary"
-            size="md"
-            onClick={handleSimulatedDownload}
-            className="shrink-0"
-          >
-            {downloaded ? (
-              <>
-                <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
-                <span>Download Preparato!</span>
-              </>
-            ) : (
-              <>
+          {cleanUrl ? (
+            <a
+              href={cleanUrl}
+              target={isExternalUrl ? "_blank" : undefined}
+              rel={isExternalUrl ? "noopener noreferrer" : undefined}
+              download={isExternalUrl ? undefined : fileName}
+              onClick={handleSimulatedDownload}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-gold text-bg-void font-display font-semibold tracking-[0.06em] px-5 py-2.5 text-sm shadow-[0_0_24px_rgba(226,179,84,0.22)] hover:bg-[#ecc065] hover:shadow-[0_0_32px_rgba(226,179,84,0.42)] transition-all shrink-0"
+            >
+              {isExternalUrl ? (
+                <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
+              ) : (
                 <Download className="h-4 w-4" strokeWidth={1.5} />
-                <span>Scarica {version}</span>
-              </>
-            )}
-          </Button>
+              )}
+              <span>Scarica {version}</span>
+            </a>
+          ) : (
+            <Button
+              variant="primary"
+              size="md"
+              onClick={handleSimulatedDownload}
+              className="shrink-0"
+            >
+              {downloaded ? (
+                <>
+                  <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Download Preparato!</span>
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Scarica {version}</span>
+                </>
+              )}
+            </Button>
+          )}
         </div>
 
-        {downloaded && (
+        {downloaded && !cleanUrl && (
           <div
             role="status"
             className="rounded-xl border border-accent-aether/50 bg-accent-aether/10 px-4 py-3.5 text-sm text-text-starlight"

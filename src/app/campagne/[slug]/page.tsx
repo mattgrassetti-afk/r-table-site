@@ -19,6 +19,7 @@ import { LiteYouTubeEmbed } from "@/components/modules/LiteYouTubeEmbed";
 import { ToolGrid } from "@/components/modules/ToolGrid";
 import {
   campaigns,
+  campaignTaxonomy,
   getCampaignBySlug,
   getToolsForCampaign,
 } from "@/lib/data";
@@ -56,7 +57,10 @@ export default async function CampaignDetailPage({ params }: PageProps) {
   }
 
   const relatedTools = getToolsForCampaign(campaign.slug);
-  const statusVariant = getCampaignStatusVariant(campaign.status);
+  const statusVariant = getCampaignStatusVariant(
+    campaign.status,
+    campaignTaxonomy.statuses
+  );
 
   return (
     <div className="space-y-16">

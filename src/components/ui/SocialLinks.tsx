@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
+import tavolaRaw from "@/data/tavola.json";
+import type { SocialLinkConfig, TavolaContent } from "@/types/content";
 
-export interface SocialChannel {
-  id: "instagram" | "youtube" | "tipeee";
-  label: string;
-  href: string;
-  description: string;
+export interface SocialChannel extends SocialLinkConfig {
   headerClasses: string;
   cardClasses: string;
   icon: ReactNode;
 }
 
-export const SOCIAL_CHANNELS: SocialChannel[] = [
-  {
-    id: "instagram",
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    description: "Retroscena, reel dal tavolo e novità",
+const SOCIAL_STYLE_MAP: Record<
+  SocialLinkConfig["id"],
+  { headerClasses: string; cardClasses: string; icon: ReactNode }
+> = {
+  instagram: {
     headerClasses:
       "border-[#E1306C]/60 bg-gradient-to-r from-[#833AB4]/15 via-[#E1306C]/15 to-[#F77737]/15 text-[#F472B6] hover:border-[#E1306C] hover:from-[#833AB4]/25 hover:via-[#E1306C]/25 hover:to-[#F77737]/25 hover:text-white hover:shadow-[0_0_18px_rgba(225,48,108,0.3)]",
     cardClasses:
@@ -37,11 +34,7 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
       </svg>
     ),
   },
-  {
-    id: "youtube",
-    label: "YouTube",
-    href: "https://www.youtube.com/",
-    description: "Campagne, episodi e speciali video",
+  youtube: {
     headerClasses:
       "border-[#EF4444]/60 bg-[#FF0000]/12 text-[#FCA5A5] hover:border-[#FF0000] hover:bg-[#FF0000]/22 hover:text-white hover:shadow-[0_0_18px_rgba(255,0,0,0.3)]",
     cardClasses:
@@ -62,11 +55,7 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
       </svg>
     ),
   },
-  {
-    id: "tipeee",
-    label: "Tipeee",
-    href: "https://it.tipeee.com/",
-    description: "Sostieni il collettivo e i nuovi progetti",
+  tipeee: {
     headerClasses:
       "border-[#D64758]/65 bg-[#D64758]/14 text-[#FDA4AF] hover:border-[#E85D75] hover:bg-[#D64758]/28 hover:text-white hover:shadow-[0_0_18px_rgba(214,71,88,0.32)]",
     cardClasses:
@@ -86,7 +75,16 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
       </svg>
     ),
   },
-];
+};
+
+const configuredChannels = (tavolaRaw as TavolaContent).socialChannels || [];
+
+export const SOCIAL_CHANNELS: SocialChannel[] = configuredChannels.map(
+  (channel) => ({
+    ...channel,
+    ...SOCIAL_STYLE_MAP[channel.id],
+  })
+);
 
 export function SocialButtons({
   variant = "header",

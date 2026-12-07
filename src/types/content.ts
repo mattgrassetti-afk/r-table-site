@@ -1,4 +1,23 @@
-export type CampaignStatus = "In corso" | "Conclusa" | "In arrivo";
+export type CampaignBadgeVariant =
+  | "aether-live"
+  | "gold-done"
+  | "arcane-upcoming"
+  | "gold"
+  | "aether"
+  | "arcane"
+  | "subtle";
+
+export type CampaignStatus = string;
+
+export interface CampaignStatusOption {
+  label: string;
+  variant: CampaignBadgeVariant;
+}
+
+export interface CampaignTaxonomy {
+  statuses: CampaignStatusOption[];
+  atmosphereSystemTags: string[];
+}
 
 export interface EpisodeMoment {
   time?: string;
@@ -23,6 +42,7 @@ export interface Episode {
   locations: string[];
   charactersInScene: EpisodeCharacter[];
   tableNotes: string;
+  draft?: boolean;
 }
 
 export interface CastMember {
@@ -40,6 +60,7 @@ export interface Campaign {
   atmosphere: string;
   system: string;
   genre: string;
+  atmosphereSystemTags?: string[];
   episodesCount: number;
   coverImage: string;
   aura: "gold" | "aether" | "arcane";
@@ -48,6 +69,7 @@ export interface Campaign {
   cast: CastMember[];
   episodes: Episode[];
   featured?: boolean;
+  draft?: boolean;
 }
 
 export type ToolFormat = "Web Tool" | "PDF / Scheda" | "Tabella / Oracolo";
@@ -72,9 +94,12 @@ export interface ToolItem {
   system: string;
   credits: string;
   featured: boolean;
+  draft?: boolean;
   relatedCampaignSlug: string;
   downloadFileName?: string;
   fileSize?: string;
+  downloadUrl?: string;
+  interactiveUrl?: string;
   includedContents?: string[];
   sessionGuide: string[];
   tags: string[];
@@ -109,6 +134,7 @@ export interface ProjectItem {
   system: string;
   aura: "gold" | "aether" | "arcane";
   featured: boolean;
+  draft?: boolean;
   summary: string;
   longDescription: string;
   highlights: string[];
@@ -123,4 +149,62 @@ export interface CollectiveMember {
   tableRole: string;
   specialties: string[];
   bio: string;
+}
+
+export type ManifestoIconName =
+  | "compass"
+  | "feather"
+  | "sparkles"
+  | "users"
+  | "scroll"
+  | "shield";
+
+export interface ManifestoPrinciple {
+  icon: ManifestoIconName;
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface SocialLinkConfig {
+  id: "instagram" | "youtube" | "tipeee";
+  label: string;
+  href: string;
+  description: string;
+}
+
+export interface HomeContentConfig {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitlePrefix: string;
+  heroBrandHighlight: string;
+  heroSubtitleSuffix: string;
+  portalEyebrow: string;
+  portalTitle: string;
+  portalDescription: string;
+}
+
+export interface TavolaContent {
+  hero: {
+    badges: string[];
+    title: string;
+    introPrefix: string;
+    introSuffix: string;
+  };
+  manifestoValues: ManifestoPrinciple[];
+  membersSection: {
+    dividerLabel: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  contactSection: {
+    dividerLabel: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  members: CollectiveMember[];
+  socialChannels: SocialLinkConfig[];
+  home: HomeContentConfig;
 }

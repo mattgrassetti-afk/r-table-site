@@ -1,29 +1,51 @@
 import Link from "next/link";
 import { ArrowRight, Compass, Film } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import type { Campaign, CampaignStatus } from "@/types/content";
+import type {
+  Campaign,
+  CampaignBadgeVariant,
+  CampaignStatus,
+  CampaignStatusOption,
+} from "@/types/content";
 
 export interface CampaignShowcaseProps {
   campaigns: Campaign[];
+  statusOptions?: CampaignStatusOption[];
 }
 
-export function getCampaignStatusVariant(status: CampaignStatus) {
+export function getCampaignStatusVariant(
+  status: CampaignStatus,
+  statusOptions?: CampaignStatusOption[]
+): CampaignBadgeVariant {
+  const configured = statusOptions?.find(
+    (opt) => opt.label.toLowerCase() === status.toLowerCase()
+  );
+  if (configured) return configured.variant;
+
   switch (status) {
     case "In corso":
-      return "aether-live" as const;
+      return "aether-live";
     case "Conclusa":
-      return "gold-done" as const;
+      return "gold-done";
     case "In arrivo":
-      return "arcane-upcoming" as const;
+      return "arcane-upcoming";
+    default:
+      return "aether";
   }
 }
 
-export function CampaignShowcase({ campaigns }: CampaignShowcaseProps) {
+export function CampaignShowcase({
+  campaigns,
+  statusOptions,
+}: CampaignShowcaseProps) {
   return (
     <div className="space-y-16 md:space-y-24">
       {campaigns.map((campaign, index) => {
         const isReversed = index % 2 === 1;
-        const statusVariant = getCampaignStatusVariant(campaign.status);
+        const statusVariant = getCampaignStatusVariant(
+          campaign.status,
+          statusOptions
+        );
 
         const glowClass =
           campaign.aura === "gold"

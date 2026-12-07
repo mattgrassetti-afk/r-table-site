@@ -1,0 +1,104 @@
+{
+  "hero": {
+    "badges": ["La Tavola · Chi Siamo", "Collettivo GDR Italiano"],
+    "title": "Intorno a un Tavolo Nascono Mondi Interi",
+    "introPrefix": "R-Table",
+    "introSuffix": "nasce dalla passione condivisa per il gioco di ruolo come incontro, racconto collettivo e divertimento puro. Uniamo regia video, game design e arte visiva per dare vita a campagne, strumenti gratuiti e nuove esperienze al tavolo."
+  },
+  "manifestoValues": [
+    {
+      "icon": "compass",
+      "eyebrow": "Primo Principio",
+      "title": "La Storia al Centro",
+      "description": "Ogni nostro strumento nasce per alleggerire la preparazione e lasciare più spazio alla narrazione, il vero fulcro di ogni bella storia di cui il sistema è al servizio."
+    },
+    {
+      "icon": "feather",
+      "eyebrow": "Secondo Principio",
+      "title": "Accessibilità & Semplicità",
+      "description": "Vogliamo rendere il gioco di ruolo accessibile a tutti, semplificare il semplificabile e abbattere ogni barriera inutile tra chi inizia e chi gioca da anni."
+    },
+    {
+      "icon": "sparkles",
+      "eyebrow": "Terzo Principio",
+      "title": "Giocare per Divertirsi",
+      "description": "Ricordiamo sempre a master e giocatori che l'unico vero motivo per cui ci si siede intorno a un tavolo è stare bene insieme e divertirsi."
+    }
+  ],
+  "membersSection": {
+    "dividerLabel": "La Compagnia",
+    "eyebrow": "I Membri del Gruppo",
+    "title": "Le Voci Intorno alla Tavola",
+    "description": "Quattro percorsi diversi uniti dalla stessa passione per le storie condivise, gli strumenti semplici e il piacere di giocare."
+  },
+  "contactSection": {
+    "dividerLabel": "Contatti & Collaborazioni",
+    "eyebrow": "Parliamoci",
+    "title": "Scrivici per Collaborazioni, Ospitate ed Eventi",
+    "description": "Seleziona il tipo di richiesta più vicino alla tua idea e inviaci un messaggio direttamente al tavolo di R-Table."
+  },
+  "members": [
+    {
+      "id": "marco-bellini",
+      "constellation": "Prima Stella",
+      "name": "Marco Bellini",
+      "tableRole": "Game Master & Narratore",
+      "specialties": ["Dark Fantasy", "Regia Actual Play", "Worldbuilding"],
+      "bio": "Intreccia cronache corali e ambientazioni dense di mistero. Cura la direzione narrativa delle campagne su YouTube e guida il playtest dei moduli originali R-Table."
+    },
+    {
+      "id": "elena-gatti",
+      "constellation": "Seconda Stella",
+      "name": "Elena Gatti",
+      "tableRole": "Game Design & Facilitazione",
+      "specialties": ["Science-Fantasy", "Sistemi Leggeri", "Ritmo al Tavolo"],
+      "bio": "Trasforma le intuizioni nate in sessione in regole essenziali e avventure pronte da giocare, mettendo sempre al centro l'ascolto e il divertimento al tavolo."
+    },
+    {
+      "id": "davide-neri",
+      "constellation": "Terza Stella",
+      "name": "Davide Neri",
+      "tableRole": "Artigiano della Fucina & Sound Design",
+      "specialties": ["Space Opera", "Strumenti Interattivi", "Paesaggi Sonori"],
+      "bio": "Sviluppa gli strumenti web gratuiti della Fucina e scolpisce le atmosfere sonore delle puntate. Ama le interfacce semplici che spariscono davanti alla storia."
+    },
+    {
+      "id": "chiara-ferraro",
+      "constellation": "Quarta Stella",
+      "name": "Chiara Ferraro",
+      "tableRole": "Art Direction & Visual Design",
+      "specialties": ["Illustrazione", "Mappe & Schede", "Grafica di Tavolo"],
+      "bio": "Disegna le mappe, gli emblemi e l'identità visiva di R-Table, unendo il fascino degli atlanti fantastici alla chiarezza necessaria per giocare subito."
+    }
+  ],
+  "socialChannels": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/",
+      "description": "Retroscena, reel dal tavolo e novità"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/",
+      "description": "Campagne, episodi e speciali video"
+    },
+    {
+      "id": "tipeee",
+      "label": "Tipeee",
+      "href": "https://it.tipeee.com/",
+      "description": "Sostieni il collettivo e i nuovi progetti"
+    }
+  ],
+  "home": {
+    "heroEyebrow": "Gioco di Ruolo · Storie · Strumenti",
+    "heroTitle": "Un tavolo, un master, quattro giocatori, un universo di storie",
+    "heroSubtitlePrefix": "Siamo ",
+    "heroBrandHighlight": "R-Table",
+    "heroSubtitleSuffix": ": raccontiamo storie, forgiamo strumenti per chi gioca e costruiamo nuovi orizzonti.",
+    "portalEyebrow": "Siediti Intorno al Tavolo",
+    "portalTitle": "Seguici & Contribuisci",
+    "portalDescription": "Scopri il dietro le quinte su Instagram, guarda tutte le nostre campagne su YouTube e aiutaci a far crescere strumenti e nuove storie su Tipeee."
+  }
+}

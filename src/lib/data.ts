@@ -1,22 +1,50 @@
 import campaignsRaw from "@/data/campaigns.json";
+import campaignTaxonomyRaw from "@/data/campaign-taxonomy.json";
 import toolsRaw from "@/data/tools.json";
 import projectsRaw from "@/data/projects.json";
+import tavolaRaw from "@/data/tavola.json";
 import type {
   Campaign,
+  CampaignTaxonomy,
   ToolItem,
   ProjectItem,
   CollectiveMember,
+  TavolaContent,
 } from "@/types/content";
 
-export const campaigns: Campaign[] = campaignsRaw as Campaign[];
-export const tools: ToolItem[] = toolsRaw as ToolItem[];
-export const projects: ProjectItem[] = projectsRaw as ProjectItem[];
+export const allCampaigns: Campaign[] = campaignsRaw as Campaign[];
+export const allTools: ToolItem[] = toolsRaw as ToolItem[];
+export const allProjects: ProjectItem[] = projectsRaw as ProjectItem[];
+
+export const campaignTaxonomy: CampaignTaxonomy =
+  campaignTaxonomyRaw as CampaignTaxonomy;
+export const tavola: TavolaContent = tavolaRaw as TavolaContent;
+export const collectiveMembers: CollectiveMember[] = tavola.members;
+
+// Public views omit drafts (campaigns/episodes/tools/projects marked draft: true)
+export const campaigns: Campaign[] = allCampaigns
+  .filter((c) => !c.draft)
+  .map((c) => {
+    const visibleEpisodes = (c.episodes || []).filter((ep) => !ep.draft);
+    const hasDraftEpisodes = visibleEpisodes.length !== (c.episodes || []).length;
+    return {
+      ...c,
+      episodes: visibleEpisodes,
+      episodesCount: hasDraftEpisodes ? visibleEpisodes.length : c.episodesCount,
+    };
+  });
+
+export const tools: ToolItem[] = allTools.filter((t) => !t.draft);
+export const projects: ProjectItem[] = allProjects.filter((p) => !p.draft);
 
 export function getCampaignBySlug(slug: string): Campaign | undefined {
   return campaigns.find((c) => c.slug === slug);
 }
 
-export function getEpisodeFromCampaign(campaignSlug: string, episodeNumber: number) {
+export function getEpisodeFromCampaign(
+  campaignSlug: string,
+  episodeNumber: number
+) {
   const campaign = getCampaignBySlug(campaignSlug);
   if (!campaign) return undefined;
   const episode = campaign.episodes.find((ep) => ep.number === episodeNumber);
@@ -59,38 +87,3 @@ export function getLatestEpisode() {
   allEpisodes.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return allEpisodes[0];
 }
-
-export const collectiveMembers: CollectiveMember[] = [
-  {
-    id: "marco-bellini",
-    constellation: "Prima Stella",
-    name: "Marco Bellini",
-    tableRole: "Game Master & Narratore",
-    specialties: ["Dark Fantasy", "Regia Actual Play", "Worldbuilding"],
-    bio: "Intreccia cronache corali e ambientazioni dense di mistero. Cura la direzione narrativa delle campagne su YouTube e guida il playtest dei moduli originali R-Table.",
-  },
-  {
-    id: "elena-gatti",
-    constellation: "Seconda Stella",
-    name: "Elena Gatti",
-    tableRole: "Game Design & Facilitazione",
-    specialties: ["Science-Fantasy", "Sistemi Leggeri", "Ritmo al Tavolo"],
-    bio: "Trasforma le intuizioni nate in sessione in regole essenziali e avventure pronte da giocare, mettendo sempre al centro l'ascolto e il divertimento al tavolo.",
-  },
-  {
-    id: "davide-neri",
-    constellation: "Terza Stella",
-    name: "Davide Neri",
-    tableRole: "Artigiano della Fucina & Sound Design",
-    specialties: ["Space Opera", "Strumenti Interattivi", "Paesaggi Sonori"],
-    bio: "Sviluppa gli strumenti web gratuiti della Fucina e scolpisce le atmosfere sonore delle puntate. Ama le interfacce semplici che spariscono davanti alla storia.",
-  },
-  {
-    id: "chiara-ferraro",
-    constellation: "Quarta Stella",
-    name: "Chiara Ferraro",
-    tableRole: "Art Direction & Visual Design",
-    specialties: ["Illustrazione", "Mappe & Schede", "Grafica di Tavolo"],
-    bio: "Disegna le mappe, gli emblemi e l'identità visiva di R-Table, unendo il fascino degli atlanti fantastici alla chiarezza necessaria per giocare subito.",
-  },
-];

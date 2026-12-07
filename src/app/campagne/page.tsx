@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AstralBackdrop } from "@/components/ui/AstralBackdrop";
 import { Badge } from "@/components/ui/Badge";
 import { CampaignCatalog } from "@/components/modules/CampaignCatalog";
-import { campaigns } from "@/lib/data";
+import { campaigns, campaignTaxonomy } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Campagne",
@@ -32,7 +32,7 @@ export default function CampagnePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
-        <CampaignCatalog campaigns={campaigns} />
+        <CampaignCatalog campaigns={campaigns} taxonomy={campaignTaxonomy} />
       </div>
     </div>
   );

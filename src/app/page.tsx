@@ -10,6 +10,7 @@ import { ToolGrid } from "@/components/modules/ToolGrid";
 import { NewsletterPortal } from "@/components/modules/NewsletterPortal";
 import {
   campaigns,
+  campaignTaxonomy,
   getFeaturedProjects,
   getFeaturedTools,
   getLatestEpisode,
@@ -67,7 +68,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <CampaignShowcase campaigns={campaigns.slice(0, 3)} />
+          <CampaignShowcase
+            campaigns={campaigns.slice(0, 3)}
+            statusOptions={campaignTaxonomy.statuses}
+          />
         </section>
 
         {/* 3. LA FUCINA */}
