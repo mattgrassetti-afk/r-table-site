@@ -1,0 +1,68 @@
+{
+  "publications": [
+    {
+      "id": "pub-atlante-aethelgard",
+      "emblem": "Tomo I",
+      "title": "L'Atlante di Aethelgard — Guida alle Isole Sospese",
+      "format": "Volume illustrato cartonato · 128 pagine con mappe astrali pieghevoli",
+      "phase": "Edizione",
+      "progress": 82,
+      "targetRelease": "Autunno 2026",
+      "system": "Sistema Agnostico / Conversioni 5e & Cypher",
+      "summary": "La nostra prima pubblicazione editoriale originale: un atlante science-fantasy ricco di regioni fluttuanti, rovine tecnologiche dimenticate, gilde di navigatori d'etere e 3 avventure pronte per essere giocate al tavolo.",
+      "highlights": [
+        "12 isole celesti descritte con ganci immediati, PNG e mappe illustrate",
+        "Appendice di reliquie astrali e generatori di rotte nell'etere",
+        "Edizione fisica curata con dettagli in lamina oro e PDF interattivo incluso"
+      ]
+    },
+    {
+      "id": "pub-cronache-keplero",
+      "emblem": "Tomo II",
+      "title": "Soglia di Keplero — Antologia di Misteri Orbitali",
+      "format": "Raccolta brossurata · 96 pagine + fascicoli indizio staccabili",
+      "phase": "Playtest al Tavolo",
+      "progress": 54,
+      "targetRelease": "Primavera 2027",
+      "system": "Sci-Fi Mistero (Note d'adattamento incluse)",
+      "summary": "Quattro scenari brevi autoconclusivi ambientati tra relitti silenziosi, stazioni di frontiera e anomalie dello spazio profondo. Progettati per essere letti rapidamente e portati in scena in 1–3 serate ad alta atmosfera.",
+      "highlights": [
+        "Struttura a nodi narrativi per seguire la libertà dei giocatori",
+        "Mappe stellari e diari di bordo ritagliabili da consegnare al tavolo",
+        "Note di regia e consigli sonori nati dal playtest delle nostre campagne"
+      ]
+    }
+  ],
+  "educational": [
+    {
+      "id": "edu-accademia-scuole",
+      "emblem": "Percorso I",
+      "title": "Storie Condivise: Il GDR a Scuola e in Biblioteca",
+      "category": "Scuole Secondarie & Biblioteche",
+      "audience": "Studenti 14–19 anni, docenti, biblioteche civiche e centri culturali",
+      "approach": "Narrazione cooperativa guidata, regole accessibili in 5 minuti e debriefing finale",
+      "duration": "Ciclo da 4 incontri di 2 ore oppure laboratorio intensivo giornaliero",
+      "summary": "Un laboratorio che trasforma il gioco di ruolo in uno spazio protetto di immaginazione collettiva: i partecipanti costruiscono un mondo, affrontano dilemmi morali e collaborano per risolvere sfide senza vincitori né vinti.",
+      "outcomes": [
+        "Potenziamento di ascolto attivo, empatia e lavoro di squadra",
+        "Scrittura creativa condivisa e capacità di argomentazione",
+        "Kit di schede illustrate R-Table lasciato in dotazione all'istituto"
+      ]
+    },
+    {
+      "id": "edu-eventi-partner",
+      "emblem": "Percorso II",
+      "title": "Esperienze Narrative per Festival, Musei & Team",
+      "category": "Eventi Culturali & Collaborazioni Commerciali",
+      "audience": "Festival letterari e ludici, spazi museali, case editrici e team aziendali",
+      "approach": "Scenari originali scritti su misura intorno al tema dell'evento o della mostra",
+      "duration": "Tavoli dimostrativi da 90 minuti o workshop immersivo di mezza giornata",
+      "summary": "Progettiamo e conduciamo tavoli di gioco ad alta immersività pensati anche per chi non ha mai lanciato un dado. Ogni esperienza è accompagnata da materiali grafici dedicati e facilitatori del collettivo R-Table.",
+      "outcomes": [
+        "Coinvolgimento profondo del pubblico attraverso il racconto interattivo",
+        "Materiali di gioco personalizzati e coerenti con l'identità del partner",
+        "Gestione completa dei tavoli fino a 30 partecipanti contemporanei"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+[
+  {
+    "slug": "le-ceneri-della-corona-dossidiana",
+    "chronicleNumber": "Cronaca I",
+    "title": "Le Ceneri della Corona d'Ossidiana",
+    "subtitle": "Magia proibita, giuramenti infranti e cattedrali sommerse nelle terre del crepuscolo perpetuo.",
+    "status": "In corso",
+    "atmosphere": "Dark Fantasy / Arcano",
+    "system": "D&D 5e — Variante Arcana",
+    "genre": "Dark Fantasy / Arcano",
+    "episodesCount": 4,
+    "coverImage": "/covers/corona-ossidiana.svg",
+    "aura": "gold",
+    "featured": true,
+    "synopsis": "Da quando l'ultimo Re-Astrologo ha spezzato la Corona d'Ossidiana per fermare l'eclissi, i suoi sette frammenti alterano il flusso del tempo nelle province di Valmora. Quattro viandanti legati da un marchio d'oro alchemico inseguono le reliquie tra monasteri di pietra nera, corti decadute e patti con entità che osservano oltre il velo.",
+    "themes": [
+      "Esplorazione di rovine arcane e intrighi di corte",
+      "Magia con costo narrativo e reliquie corrotte",
+      "Ritmo cinematografico con scelte irreversibili"
+    ],
+    "cast": [
+      { "name": "Marco Bellini", "role": "Game Master" },
+      { "name": "Chiara Ferraro", "role": "Giocatrice", "character": "Seraphina Valen — Custode delle Lampade" },
+      { "name": "Davide Neri", "role": "Giocatore", "character": "Corvus il Cartografo — Lama dell'Eclissi" },
+      { "name": "Elena Gatti", "role": "Giocatrice", "character": "Lyra d'Aurelia — Alchimista Errante" }
+    ],
+    "episodes": [
+      {
+        "number": 4,
+        "title": "Episodio IV — Il Santuario delle Maree Ferme",
+        "videoId": "rtable-co-04",
+        "duration": "1h 54m",
+        "publishedAt": "2026-11-24",
+        "summary": "Sotto l'abbazia sommersa, la compagnia scopre che il secondo frammento della Corona pulsa in sincronia con il battito di un antico guardiano."
+      },
+      {
+        "number": 3,
+        "title": "Episodio III — Banchetto di Cenere",
+        "videoId": "rtable-co-03",
+        "duration": "1h 46m",
+        "publishedAt": "2026-11-10",
+        "summary": "Un invito a corte nella Cittadella d'Ambra si trasforma in una partita silenziosa di veleni, alleanze e memorie rubate."
+      },
+      {
+        "number": 2,
+        "title": "Episodio II — Il Ponte dei Sussurri",
+        "videoId": "rtable-co-02",
+        "duration": "1h 41m",
+        "publishedAt": "2026-10-27",
+        "summary": "Attraversare le gole di Valmora di notte significa negoziare il pedaggio con gli spiriti dei vecchi astronomi reali."
+      },
+      {
+        "number": 1,
+        "title": "Episodio I — L'Ultimo Rintocco dell'Eclissi",
+        "videoId": "rtable-co-01",
+        "duration": "2h 08m",
+        "publishedAt": "2026-10-13",
+        "summary": "Quattro sconosciuti si risvegliano con lo stesso sigillo dorato sul polso mentre una cometa verde solca il cielo di Valmora."
+      }
+    ]
+  },
+  {
+    "slug": "oltre-la-soglia-di-keplero",
+    "chronicleNumber": "Cronaca II",
+    "title": "Oltre la Soglia di Keplero",
+    "subtitle": "Spedizioni nell'etere profondo, segnali impossibili e misteri ai confini delle rotte stellari conosciute.",
+    "status": "In corso",
+    "atmosphere": "Space Opera / Sci-Fi Mistero",
+    "system": "Coriolis — Il Terzo Orizzonte",
+    "genre": "Space Opera / Sci-Fi Mistero",
+    "episodesCount": 4,
+    "coverImage": "/covers/soglia-keplero.svg",
+    "aura": "aether",
+    "featured": true,
+    "synopsis": "A bordo della nave da ricognizione leggera 'Vespera IX', un equipaggio di cartografi stellari e archeologi orbitali intercetta una trasmissione proveniente da un portale spento da tre secoli. Tra stazioni-bazar sospese su giganti gassosi e anomalie gravitazionali, ogni salto nell'iperspazio porta con sé un'eco che non dovrebbe esistere.",
+    "themes": [
+      "Meraviglia cosmica e mistero investigativo tra le stelle",
+      "Gestione condivisa della nave e delle sue memorie di bordo",
+      "Incontri con civiltà di frontiera e relitti antichi"
+    ],
+    "cast": [
+      { "name": "Davide Neri", "role": "Game Master" },
+      { "name": "Elena Gatti", "role": "Giocatrice", "character": "Cap. Nadia Solari — Navigatrice d'Etere" },
+      { "name": "Tommaso Rinaldi", "role": "Giocatore", "character": "Dott. Orione Valli — Xeno-Archeologo" },
+      { "name": "Marco Bellini", "role": "Giocatore", "character": "Kaelen 'Scintilla' Serra — Ingegnere dei Portali" }
+    ],
+    "episodes": [
+      {
+        "number": 4,
+        "title": "Episodio IV — La Voce nella Nebulosa Ciano",
+        "videoId": "rtable-sk-04",
+        "duration": "1h 48m",
+        "publishedAt": "2026-11-18",
+        "summary": "La Vespera IX entra nel campo di detriti di un osservatorio perduto: i sensori registrano una risposta diretta al nome del capitano."
+      },
+      {
+        "number": 3,
+        "title": "Episodio III — Il Bazar delle Tre Lune",
+        "videoId": "rtable-sk-03",
+        "duration": "1h 39m",
+        "publishedAt": "2026-11-04",
+        "summary": "Per decifrare la mappa stellare servono codici d'accesso custoditi dalla Gilda degli Orafi Orbitali."
+      },
+      {
+        "number": 2,
+        "title": "Episodio II — Deriva sul Relitto Eos",
+        "videoId": "rtable-sk-02",
+        "duration": "1h 35m",
+        "publishedAt": "2026-10-21",
+        "summary": "Una passeggiata spaziale tra corridoi cristallizzati rivela un diario di bordo scritto con una data futura."
+      },
+      {
+        "number": 1,
+        "title": "Episodio I — Il Portale Silenzioso",
+        "videoId": "rtable-sk-01",
+        "duration": "1h 58m",
+        "publishedAt": "2026-10-07",
+        "summary": "Un contratto di recupero ai margini del Settore Keplero risveglia un'antica bussola astrale nella stiva."
+      }
+    ]
+  },
+  {
+    "slug": "latlante-dei-mondi-infranti",
+    "chronicleNumber": "Cronaca III",
+    "title": "L'Atlante dei Mondi Infranti",
+    "subtitle": "Un viaggio corale tra arcipelaghi fluttuanti, macchine celesti e frammenti di realtà alla deriva.",
+    "status": "Conclusa",
+    "atmosphere": "Science-Fantasy / Esplorazione Planare",
+    "system": "Numenera / Cypher System",
+    "genre": "Science-Fantasy / Esplorazione Planare",
+    "episodesCount": 3,
+    "coverImage": "/covers/mondi-infranti.svg",
+    "aura": "arcane",
+    "featured": true,
+    "synopsis": "Nell'arcipelago celeste di Aethelgard, dove i velieri solari navigano tra isole sospese e obelischi di tecnologia dimenticata, una spedizione di cartografi dell'impossibile tenta di ricomporre le tre tavole dell'Atlante Astrale prima che la faglia planare inghiotta la Città-Osservatorio.",
+    "themes": [
+      "Science-Fantasy luminoso tra magia e alta tecnologia perduta",
+      "Esplorazione di ecosistemi impossibili e manufatti antichi",
+      "Miniserie autoconclusiva in 3 atti intensi"
+    ],
+    "cast": [
+      { "name": "Elena Gatti", "role": "Game Master" },
+      { "name": "Marco Bellini", "role": "Giocatore", "character": "Aurelio — Tessitore di Orbite" },
+      { "name": "Chiara Ferraro", "role": "Giocatrice", "character": "Vespera — Esploratrice delle Correnti" },
+      { "name": "Tommaso Rinaldi", "role": "Giocatore", "character": "Tars — Custode della Bussola Viva" }
+    ],
+    "episodes": [
+      {
+        "number": 3,
+        "title": "Episodio III — Il Cuore dell'Astrolabio (Finale)",
+        "videoId": "rtable-mi-03",
+        "duration": "2h 14m",
+        "publishedAt": "2026-09-19",
+        "summary": "Al centro della tempesta planare, la spedizione deve decidere quali mondi salvare e quale rotta incidere per sempre sull'Atlante."
+      },
+      {
+        "number": 2,
+        "title": "Episodio II — I Giardini di Quarzo",
+        "videoId": "rtable-mi-02",
+        "duration": "1h 51m",
+        "publishedAt": "2026-09-05",
+        "summary": "Su un'isola cristallina dove il suono diventa luce, i protagonisti negoziano con gli ultimi architetti della macchina celeste."
+      },
+      {
+        "number": 1,
+        "title": "Episodio I — La Prima Tavola d'Oro",
+        "videoId": "rtable-mi-01",
+        "duration": "1h 47m",
+        "publishedAt": "2026-08-22",
+        "summary": "Partenza dalla Città-Osservatorio a bordo dello sloop a vela d'etere 'Meridiano' verso la Faglia Orientale."
+      }
+    ]
+  }
+]

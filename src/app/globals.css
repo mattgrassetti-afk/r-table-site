@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0B0D17;
+  --bg-nebula: #14182B;
+  --bg-panel: #1D233D;
+  --text-starlight: #F3EFE6;
+  --text-mist: #9BA5C4;
+  --accent-gold: #E2B354;
+  --accent-aether: #38D6C4;
+  --accent-arcane: #8B5CF6;
+  --border-celestial: #2C3557;
+}
+
+@theme inline {
+  --color-bg-void: var(--bg-void);
+  --color-bg-nebula: var(--bg-nebula);
+  --color-bg-panel: var(--bg-panel);
+  --color-text-starlight: var(--text-starlight);
+  --color-text-mist: var(--text-mist);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-aether: var(--accent-aether);
+  --color-accent-arcane: var(--accent-arcane);
+  --color-border-celestial: var(--border-celestial);
+
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-starlight);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139, 92, 246, 0.13), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 88% 24%, rgba(56, 214, 196, 0.08), transparent 65%),
+      radial-gradient(ellipse 50% 45% at 12% 72%, rgba(226, 179, 84, 0.06), transparent 65%);
+    background-attachment: fixed;
+    color: var(--text-starlight);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--text-starlight);
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3.75rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+
+  @media (min-width: 768px) {
+    h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-aether);
+    outline-offset: 3px;
+  }
+}
+
+.astral-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #F3EFE6 12%, #E2B354 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astral-orbit-spin {
+    animation: none !important;
+  }
+}
