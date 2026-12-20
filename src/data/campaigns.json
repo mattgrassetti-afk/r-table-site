@@ -1,22 +1,53 @@
 [
   {
-    "slug": "nuova-campagna-1",
+    "slug": "i-segreti-della-famiglia-ravenclaw",
     "chronicleNumber": "Cronaca 1",
-    "title": "Nuova Campagna 1",
-    "subtitle": "Sottotitolo evocativo della nuova cronaca.",
-    "status": "In corso",
-    "atmosphere": "Dark Fantasy / Arcano",
+    "title": "I segreti della Famiglia Ravenclaw",
+    "subtitle": "Quattro fratelli, un padre oscuro e tiranno, quale sarà la sua eredità?",
+    "status": "In arrivo",
+    "atmosphere": "Fantasy / Arcano",
     "system": "D&D 5e",
     "genre": "Dark Fantasy / Arcano",
     "atmosphereSystemTags": [],
     "episodesCount": 0,
-    "coverImage": "/covers/corona-ossidiana.svg",
+    "coverImage": "/covers/img-20261217-wa0033-fazc.jpg",
     "aura": "gold",
-    "synopsis": "",
-    "themes": [],
-    "cast": [],
+    "synopsis": "Nel mondo crepuscolare di Ordo Linfae, retto dalla forza mutagena della Linfa e diviso in città-stato, l'Inquisizione bracca i maghi mentre le gilde manipolano la politica. Al centro della vicenda ci sono quattro fratelli reietti, segnati dall'infanzia brutale imposta dal padre, il leggendario bandito Raven: Nox, freddo Infernis dal corpo ricostruito nel metallo; Ribesel, bardo jazzista che nasconde il volto e affoga i rimorsi nell'alcol; Kreike, orco-Infernis dall'occhio di giada, venduto dal padre alla guardia cittadina; e Oscar, ingenuo detective Ribbet-Infernis accompagnato dalla fedele zanzara Ziz-za.\n\nDopo la presunta morte di Raven, i quattro vengono convocati nella città di Aquilea da alcuni consiglieri per indagare sulla misteriosa scomparsa e uccisione di maghi e stregoni.\n\nPer salvare Aquilea e il mondo intero, i fratelli dovranno riunirsi e affrontare finalmente le colpe del padre.",
+    "themes": [
+      ""
+    ],
+    "cast": [
+      {
+        "name": "Johnny",
+        "role": "Master",
+        "character": ""
+      },
+      {
+        "name": "Marco",
+        "role": "Giocatore",
+        "character": "Nox"
+      },
+      {
+        "name": "Cauz",
+        "role": "Giocatore",
+        "character": "Oscar"
+      },
+      {
+        "name": "Rick",
+        "role": "Giocatore",
+        "character": "Riebesel"
+      },
+      {
+        "name": "Mattia",
+        "role": "Giocatore",
+        "character": "Kreike"
+      }
+    ],
     "episodes": [],
-    "featured": false,
-    "draft": true
+    "featured": true,
+    "draft": false,
+    "coverPosition": "50% 50%",
+    "coverZoom": 1,
+    "coverFit": "cover"
   }
 ]
