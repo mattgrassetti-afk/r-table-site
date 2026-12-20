@@ -1,8 +1,17 @@
 {
   "statuses": [
-    { "label": "In corso", "variant": "aether-live" },
-    { "label": "Conclusa", "variant": "gold-done" },
-    { "label": "In arrivo", "variant": "arcane-upcoming" }
+    {
+      "label": "In corso",
+      "variant": "aether-live"
+    },
+    {
+      "label": "Conclusa",
+      "variant": "gold-done"
+    },
+    {
+      "label": "In arrivo",
+      "variant": "arcane-upcoming"
+    }
   ],
   "atmosphereSystemTags": [
     "Dark Fantasy / Arcano · D&D 5e — Variante Arcana",
