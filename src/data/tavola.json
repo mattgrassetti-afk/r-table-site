@@ -1,6 +1,9 @@
 {
   "hero": {
-    "badges": ["La Tavola · Chi Siamo", "Collettivo GDR Italiano"],
+    "badges": [
+      "La Tavola · Chi Siamo",
+      "Collettivo GDR Italiano"
+    ],
     "title": "Intorno a un Tavolo Nascono Mondi Interi",
     "introPrefix": "R-Table",
     "introSuffix": "nasce dalla passione condivisa per il gioco di ruolo come incontro, racconto collettivo e divertimento puro. Uniamo regia video, game design e arte visiva per dare vita a campagne, strumenti gratuiti e nuove esperienze al tavolo."
@@ -39,36 +42,48 @@
   },
   "members": [
     {
-      "id": "marco-bellini",
-      "constellation": "Prima Stella",
-      "name": "Marco Bellini",
-      "tableRole": "Game Master & Narratore",
-      "specialties": ["Dark Fantasy", "Regia Actual Play", "Worldbuilding"],
-      "bio": "Intreccia cronache corali e ambientazioni dense di mistero. Cura la direzione narrativa delle campagne su YouTube e guida il playtest dei moduli originali R-Table."
+      "id": "marco",
+      "name": "Marco",
+      "tableRole": "Montatore video, Master & tuttofare",
+      "specialties": [
+        "Epic Fantasy",
+        "Montaggio video",
+        "Come stucca lui..."
+      ],
+      "bio": "Nato dal dio Marte, dopo un periodo di incertezza decise che doveva investire in ETF. Ma per fortuna anche in R-Table, quindi, dopo aver costruito lo studio di registrazione insieme a Cauz, imparato a montare video e fatto anche il resto, da quella scintilla di Prometea natura, è nato R-Table.\nNon sai a chi far fare qualcosa? Lui si. Nel senso che la fa lui. "
     },
     {
-      "id": "elena-gatti",
-      "constellation": "Seconda Stella",
-      "name": "Elena Gatti",
-      "tableRole": "Game Design & Facilitazione",
-      "specialties": ["Science-Fantasy", "Sistemi Leggeri", "Ritmo al Tavolo"],
-      "bio": "Trasforma le intuizioni nate in sessione in regole essenziali e avventure pronte da giocare, mettendo sempre al centro l'ascolto e il divertimento al tavolo."
+      "id": "cauz",
+      "name": "Cauz",
+      "tableRole": "Motivatore, Montatore audio & Social Master",
+      "specialties": [
+        "Dark Fantasy",
+        "",
+        ""
+      ],
+      "bio": "Nato dal dio Vulcano, dopo un periodo di indecisione, insieme agli altri ha avuto un sogno: avere un sog... NO!\nVolevo dire: R-Table. \nÈ contemporaneamente mascotte e boss, colui che ti dice come farlo e quello che si dispiace di come gli dici le cose e piange in un angolo. \nMa su una cosa aveva ragione: le rane conquisteranno il mondo (o forse solo R-Table)."
     },
     {
-      "id": "davide-neri",
-      "constellation": "Terza Stella",
-      "name": "Davide Neri",
-      "tableRole": "Artigiano della Fucina & Sound Design",
-      "specialties": ["Space Opera", "Strumenti Interattivi", "Paesaggi Sonori"],
-      "bio": "Sviluppa gli strumenti web gratuiti della Fucina e scolpisce le atmosfere sonore delle puntate. Ama le interfacce semplici che spariscono davanti alla storia."
+      "id": "edo",
+      "name": "Edo",
+      "tableRole": "Direttore di Produzione",
+      "specialties": [
+        "Organizzare questo gruppo di lavoro (potrebbe metterlo nel cv)",
+        "Tirare le orecchie agli altri",
+        "Schedulare"
+      ],
+      "bio": "Nato da una mente Davinciana, decise che collaborare con R-Table fosse l'idea giusta. E aveva ragione.\nÈ l'uomo che schedula, non sappiamo mai cosa ma lui schedula duro."
     },
     {
-      "id": "chiara-ferraro",
-      "constellation": "Quarta Stella",
-      "name": "Chiara Ferraro",
-      "tableRole": "Art Direction & Visual Design",
-      "specialties": ["Illustrazione", "Mappe & Schede", "Grafica di Tavolo"],
-      "bio": "Disegna le mappe, gli emblemi e l'identità visiva di R-Table, unendo il fascino degli atlanti fantastici alla chiarezza necessaria per giocare subito."
+      "id": "johnny",
+      "name": "Johnny",
+      "tableRole": "Lore Master, Site Master & Orchestratore  di Progetti inconcludenti",
+      "specialties": [
+        "Dark Fantasy",
+        "Scrittura",
+        "Dimenticare le sue stesse trame"
+      ],
+      "bio": "Nato dall'abisso e formatosi su Tolkien, decide di mettere a frutto le sue capacità nel peggiore dei modi possibili.\nOggi collabora con R-Table perché, tra gli altri lavori, progetti e insensatezze, pensava di avere ancora tempo libero... sbagliava."
     }
   ],
   "socialChannels": [
