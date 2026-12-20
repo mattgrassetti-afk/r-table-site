@@ -14,12 +14,18 @@ import {
   Tags,
   Trash2,
   Users,
+  X,
 } from "lucide-react";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import { getCampaignStatusVariant } from "@/components/modules/CampaignShowcase";
+import { CoverFramingEditor } from "@/components/studio/CoverFramingEditor";
 import {
-  AuraPicker,
+  DEFAULT_COVER_FIT,
+  DEFAULT_COVER_POSITION,
+  DEFAULT_COVER_ZOOM,
+} from "@/lib/cover-framing";
+import {
   extractYouTubeId,
   FieldInput,
   FieldSelect,
@@ -83,7 +89,6 @@ function createEmptyCampaign(
     atmosphereSystemTags: [],
     episodesCount: 0,
     coverImage: "/covers/corona-ossidiana.svg",
-    aura: "gold",
     synopsis: "",
     themes: [],
     cast: [],
@@ -221,6 +226,28 @@ export function CampaignsEditor({
       }
     }
     setNewTagInput("");
+  };
+
+  const handleDeleteTag = (tagToRemove: string) => {
+    onChangeTaxonomy({
+      ...taxonomy,
+      atmosphereSystemTags: taxonomy.atmosphereSystemTags.filter(
+        (t) => t !== tagToRemove
+      ),
+    });
+    const anyCampaignHasTag = campaigns.some((c) =>
+      (c.atmosphereSystemTags || []).includes(tagToRemove)
+    );
+    if (anyCampaignHasTag) {
+      onChangeCampaigns(
+        campaigns.map((c) => ({
+          ...c,
+          atmosphereSystemTags: (c.atmosphereSystemTags || []).filter(
+            (t) => t !== tagToRemove
+          ),
+        }))
+      );
+    }
   };
 
   const handleAddStatusToTaxonomy = (assignToActive: boolean) => {
@@ -460,6 +487,25 @@ export function CampaignsEditor({
                       </button>
                     </div>
                   </div>
+
+                  {activeCampaign.coverImage && (
+                    <CoverFramingEditor
+                      src={activeCampaign.coverImage}
+                      position={
+                        activeCampaign.coverPosition || DEFAULT_COVER_POSITION
+                      }
+                      zoom={activeCampaign.coverZoom ?? DEFAULT_COVER_ZOOM}
+                      fit={activeCampaign.coverFit ?? DEFAULT_COVER_FIT}
+                      onChange={(next) =>
+                        updateActiveCampaign((c) => ({
+                          ...c,
+                          coverPosition: next.coverPosition,
+                          coverZoom: next.coverZoom,
+                          coverFit: next.coverFit,
+                        }))
+                      }
+                    />
+                  )}
                 </div>
               );
             })}
@@ -649,19 +695,33 @@ export function CampaignsEditor({
               <StringListEditor
                 label="Elenco Tag Attivi"
                 items={taxonomy.atmosphereSystemTags}
-                onChange={(nextTags) =>
+                onChange={(nextTags) => {
+                  const removed = taxonomy.atmosphereSystemTags.filter(
+                    (t) => !nextTags.includes(t)
+                  );
                   onChangeTaxonomy({
                     ...taxonomy,
                     atmosphereSystemTags: nextTags,
-                  })
-                }
+                  });
+                  if (removed.length > 0) {
+                    const removedSet = new Set(removed);
+                    onChangeCampaigns(
+                      campaigns.map((c) => ({
+                        ...c,
+                        atmosphereSystemTags: (
+                          c.atmosphereSystemTags || []
+                        ).filter((t) => !removedSet.has(t)),
+                      }))
+                    );
+                  }
+                }}
                 placeholder="Es. Dark Fantasy / Arcano · D&D 5e"
                 addLabel="Aggiungi Tag Atmosfera & Sistema"
               />
             </div>
           </ArcaneCard>
         ) : activeCampaign ? (
-          <ArcaneCard interactive={false} aura={activeCampaign.aura} padding="lg" className="space-y-6">
+          <ArcaneCard interactive={false} aura="gold" padding="lg" className="space-y-6">
             {/* Campaign Action Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-celestial/70 pb-4">
               <div className="space-y-1 min-w-0">
@@ -934,36 +994,55 @@ export function CampaignsEditor({
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {allAvailableTags.map((tag) => {
-                      const selected = (
-                        activeCampaign.atmosphereSystemTags || []
-                      ).includes(tag);
-                      return (
-                        <button
-                          key={tag}
-                          type="button"
-                          onClick={() => {
-                            const current =
-                              activeCampaign.atmosphereSystemTags || [];
-                            const nextTags = selected
-                              ? current.filter((t) => t !== tag)
-                              : [...current, tag];
-                            updateActiveCampaign((c) => ({
-                              ...c,
-                              atmosphereSystemTags: nextTags,
-                            }));
-                          }}
-                          className={`rounded-full border px-3 py-1.5 text-xs transition-all cursor-pointer ${
-                            selected
-                              ? "border-accent-aether bg-accent-aether/18 text-accent-aether font-medium"
-                              : "border-border-celestial bg-bg-panel/60 text-text-mist hover:text-text-starlight"
-                          }`}
-                        >
-                          {selected ? "✓ " : "+ "}
-                          {tag}
-                        </button>
-                      );
-                    })}
+                    {allAvailableTags.length === 0 ? (
+                      <p className="text-xs text-text-mist">
+                        Nessun tag presente. Aggiungine uno qui sotto.
+                      </p>
+                    ) : (
+                      allAvailableTags.map((tag) => {
+                        const selected = (
+                          activeCampaign.atmosphereSystemTags || []
+                        ).includes(tag);
+                        return (
+                          <div
+                            key={tag}
+                            className={`inline-flex items-center rounded-full border text-xs transition-all overflow-hidden ${
+                              selected
+                                ? "border-accent-aether bg-accent-aether/18 text-accent-aether font-medium"
+                                : "border-border-celestial bg-bg-panel/60 text-text-mist"
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const current =
+                                  activeCampaign.atmosphereSystemTags || [];
+                                const nextTags = selected
+                                  ? current.filter((t) => t !== tag)
+                                  : [...current, tag];
+                                updateActiveCampaign((c) => ({
+                                  ...c,
+                                  atmosphereSystemTags: nextTags,
+                                }));
+                              }}
+                              className="pl-3 pr-2 py-1.5 hover:text-text-starlight cursor-pointer"
+                            >
+                              {selected ? "✓ " : "+ "}
+                              {tag}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteTag(tag)}
+                              title={`Elimina tag "${tag}"`}
+                              aria-label={`Elimina tag ${tag}`}
+                              className="pr-2.5 pl-1 py-1.5 text-text-mist/80 hover:text-red-300 cursor-pointer"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </div>
+                        );
+                      })
+                    )}
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-2 pt-1">
@@ -990,13 +1069,6 @@ export function CampaignsEditor({
                     </button>
                   </div>
                 </div>
-
-                <AuraPicker
-                  value={activeCampaign.aura}
-                  onChange={(val) =>
-                    updateActiveCampaign((c) => ({ ...c, aura: val }))
-                  }
-                />
 
                 {/* Cover Image Picker & Upload */}
                 <div className="rounded-xl border border-border-celestial bg-bg-void/50 p-4 space-y-4">
@@ -1065,6 +1137,25 @@ export function CampaignsEditor({
                       />
                     </div>
                   </div>
+
+                  {activeCampaign.coverImage && (
+                    <CoverFramingEditor
+                      src={activeCampaign.coverImage}
+                      position={
+                        activeCampaign.coverPosition || DEFAULT_COVER_POSITION
+                      }
+                      zoom={activeCampaign.coverZoom ?? DEFAULT_COVER_ZOOM}
+                      fit={activeCampaign.coverFit ?? DEFAULT_COVER_FIT}
+                      onChange={(next) =>
+                        updateActiveCampaign((c) => ({
+                          ...c,
+                          coverPosition: next.coverPosition,
+                          coverZoom: next.coverZoom,
+                          coverFit: next.coverFit,
+                        }))
+                      }
+                    />
+                  )}
                 </div>
 
                 <FieldTextarea
@@ -1700,10 +1791,29 @@ export function CampaignsEditor({
             )}
           </ArcaneCard>
         ) : (
-          <ArcaneCard interactive={false} padding="lg" className="text-center">
+          <ArcaneCard interactive={false} padding="lg" className="text-center space-y-4">
             <p className="text-text-mist">
               Seleziona una campagna o creane una nuova per iniziare.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleAddCampaign}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-aether/60 bg-accent-aether/12 px-4 py-2 text-xs font-display font-semibold text-accent-aether hover:bg-accent-aether/20 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Nuova Campagna</span>
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => onSaveAll("studio: update campaigns")}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent-gold px-4 py-2 text-xs font-display font-semibold text-bg-void hover:bg-[#ecc065] disabled:opacity-50 cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                <span>{saving ? "Salvataggio..." : "Salva Campagne"}</span>
+              </button>
+            </div>
           </ArcaneCard>
         )}
       </div>

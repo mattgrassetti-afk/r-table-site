@@ -13,10 +13,5 @@
       "variant": "arcane-upcoming"
     }
   ],
-  "atmosphereSystemTags": [
-    "Dark Fantasy / Arcano · D&D 5e — Variante Arcana",
-    "Space Opera / Sci-Fi Mistero · Coriolis — Il Terzo Orizzonte",
-    "Science-Fantasy / Esplorazione Planare · Numenera / Cypher System",
-    "Cosmic Horror / Futuro Oscuro · Sistema Investigativo / Horror"
-  ]
+  "atmosphereSystemTags": []
 }

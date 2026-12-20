@@ -58,7 +58,7 @@ export default function ProgettiPage() {
               className="group block h-full"
             >
               <ArcaneCard
-                aura={project.aura}
+                aura={project.aura ?? "gold"}
                 padding="lg"
                 className="h-full flex flex-col justify-between gap-6"
               >
@@ -79,7 +79,6 @@ export default function ProgettiPage() {
                     <h2 className="font-display text-2xl font-semibold text-text-starlight group-hover:text-accent-gold transition-colors">
                       {project.title}
                     </h2>
-                    <p className="text-xs text-text-mist">{project.format}</p>
                   </div>
 
                   {/* Phase Progress Bar */}

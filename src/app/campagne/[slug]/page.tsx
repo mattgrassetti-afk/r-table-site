@@ -17,6 +17,7 @@ import { CelestialDivider } from "@/components/ui/CelestialDivider";
 import { getCampaignStatusVariant } from "@/components/modules/CampaignShowcase";
 import { LiteYouTubeEmbed } from "@/components/modules/LiteYouTubeEmbed";
 import { ToolGrid } from "@/components/modules/ToolGrid";
+import { getCoverImageStyle } from "@/lib/cover-framing";
 import {
   campaigns,
   campaignTaxonomy,
@@ -29,6 +30,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  if (campaigns.length === 0) return [{ slug: "__empty__" }];
   return campaigns.map((campaign) => ({ slug: campaign.slug }));
 }
 
@@ -72,7 +74,12 @@ export default async function CampaignDetailPage({ params }: PageProps) {
             src={campaign.coverImage}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover opacity-35 scale-105"
+            style={getCoverImageStyle({
+              position: campaign.coverPosition,
+              zoom: campaign.coverZoom,
+              fit: campaign.coverFit,
+            })}
+            className="h-full w-full opacity-35 scale-105"
           />
           <div
             aria-hidden="true"
@@ -169,7 +176,7 @@ export default async function CampaignDetailPage({ params }: PageProps) {
               {campaign.episodes.map((ep) => (
                 <ArcaneCard
                   key={ep.videoId}
-                  aura={campaign.aura}
+                  aura={campaign.aura ?? "gold"}
                   padding="md"
                   className="flex flex-col justify-between gap-4"
                 >

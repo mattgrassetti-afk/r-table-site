@@ -17,6 +17,7 @@ import { CelestialDivider } from "@/components/ui/CelestialDivider";
 import { getCampaignStatusVariant } from "@/components/modules/CampaignShowcase";
 import { NpcGenerator } from "@/components/modules/NpcGenerator";
 import { ToolDownloadPanel } from "@/components/modules/ToolDownloadPanel";
+import { getCoverImageStyle } from "@/lib/cover-framing";
 import {
   campaignTaxonomy,
   getCampaignBySlug,
@@ -29,6 +30,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  if (tools.length === 0) return [{ slug: "__empty__" }];
   return tools.map((tool) => ({ slug: tool.slug }));
 }
 
@@ -80,11 +82,6 @@ export default async function ToolDetailPage({ params }: PageProps) {
                 {tool.format}
               </Badge>
               <Badge variant="subtle">{tool.version}</Badge>
-              {tool.tags.map((tag) => (
-                <Badge key={tag} variant="subtle">
-                  {tag}
-                </Badge>
-              ))}
             </div>
 
             <h1 className="text-gold-gradient">{tool.title}</h1>
@@ -99,11 +96,6 @@ export default async function ToolDetailPage({ params }: PageProps) {
               <Compass className="h-4 w-4 text-accent-gold" strokeWidth={1.5} />
               <span className="text-text-mist">Sistema:</span>
               <span className="font-medium">{tool.system}</span>
-            </div>
-            <div className="flex items-center gap-2 text-text-starlight">
-              <Sparkles className="h-4 w-4 text-accent-aether" strokeWidth={1.5} />
-              <span className="text-text-mist">Crediti:</span>
-              <span className="font-medium">{tool.credits}</span>
             </div>
           </div>
         </div>
@@ -207,7 +199,7 @@ export default async function ToolDetailPage({ params }: PageProps) {
 
           {relatedCampaign && (
             <ArcaneCard
-              aura={relatedCampaign.aura}
+              aura={relatedCampaign.aura ?? "gold"}
               padding="lg"
               className="lg:col-span-5 space-y-5"
             >
@@ -231,7 +223,12 @@ export default async function ToolDetailPage({ params }: PageProps) {
                 <img
                   src={relatedCampaign.coverImage}
                   alt={`Copertina ${relatedCampaign.title}`}
-                  className="h-full w-full object-cover"
+                  style={getCoverImageStyle({
+                    position: relatedCampaign.coverPosition,
+                    zoom: relatedCampaign.coverZoom,
+                    fit: relatedCampaign.coverFit,
+                  })}
+                  className="h-full w-full"
                 />
               </div>
 

@@ -147,7 +147,7 @@ export default function HomePage() {
                 className="group block h-full"
               >
                 <ArcaneCard
-                  aura={project.aura}
+                  aura={project.aura ?? "gold"}
                   padding="lg"
                   className="h-full flex flex-col justify-between gap-6"
                 >

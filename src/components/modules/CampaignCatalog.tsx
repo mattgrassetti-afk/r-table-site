@@ -28,11 +28,7 @@ export function getCampaignAtmosphereTags(campaign: Campaign): string[] {
   const customTags = Array.isArray(campaign.atmosphereSystemTags)
     ? campaign.atmosphereSystemTags.map((t) => t.trim()).filter(Boolean)
     : [];
-  const combined = `${campaign.atmosphere} · ${campaign.system}`.trim();
-  if (customTags.length > 0) {
-    return Array.from(new Set(customTags));
-  }
-  return combined ? [combined] : [];
+  return Array.from(new Set(customTags));
 }
 
 export function CampaignCatalog({
@@ -97,7 +93,11 @@ export function CampaignCatalog({
       <ArcaneCard interactive={false} padding="md" className="space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Status Filter */}
-          <div className="lg:col-span-5 space-y-2.5">
+          <div
+            className={`${
+              systems.length > 1 ? "lg:col-span-5" : "lg:col-span-12"
+            } space-y-2.5`}
+          >
             <span className="astral-label text-accent-aether block">
               Stato della Cronaca
             </span>
@@ -144,36 +144,38 @@ export function CampaignCatalog({
           </div>
 
           {/* Atmosphere / System Filter */}
-          <div className="lg:col-span-7 space-y-2.5">
-            <span className="astral-label text-accent-gold block">
-              Atmosfera &amp; Sistema
-            </span>
-            <div
-              className="flex flex-wrap gap-2"
-              role="tablist"
-              aria-label="Filtra per atmosfera o sistema"
-            >
-              {systems.map((sys) => {
-                const active = systemFilter === sys;
-                return (
-                  <button
-                    key={sys}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSystemFilter(sys)}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                      active
-                        ? "border-accent-aether bg-accent-aether/18 text-accent-aether shadow-[0_0_14px_rgba(56,214,196,0.2)]"
-                        : "border-border-celestial bg-bg-void/60 text-text-mist hover:border-accent-gold/55 hover:text-text-starlight"
-                    }`}
-                  >
-                    {sys}
-                  </button>
-                );
-              })}
+          {systems.length > 1 && (
+            <div className="lg:col-span-7 space-y-2.5">
+              <span className="astral-label text-accent-gold block">
+                Atmosfera &amp; Sistema
+              </span>
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label="Filtra per atmosfera o sistema"
+              >
+                {systems.map((sys) => {
+                  const active = systemFilter === sys;
+                  return (
+                    <button
+                      key={sys}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSystemFilter(sys)}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                        active
+                          ? "border-accent-aether bg-accent-aether/18 text-accent-aether shadow-[0_0_14px_rgba(56,214,196,0.2)]"
+                          : "border-border-celestial bg-bg-void/60 text-text-mist hover:border-accent-gold/55 hover:text-text-starlight"
+                      }`}
+                    >
+                      {sys}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-celestial/70 pt-4 text-xs text-text-mist">

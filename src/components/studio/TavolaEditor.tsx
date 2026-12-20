@@ -17,7 +17,6 @@ import {
   Users,
 } from "lucide-react";
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
-import { Badge } from "@/components/ui/Badge";
 import {
   FieldInput,
   FieldSelect,
@@ -48,7 +47,6 @@ const MANIFESTO_ICON_OPTIONS: Array<{
 function createEmptyMember(index: number): CollectiveMember {
   return {
     id: `nuovo-membro-${index + 1}`,
-    constellation: `Stella ${index + 1}`,
     name: `Nuovo Membro ${index + 1}`,
     tableRole: "Ruolo al Tavolo",
     specialties: ["Dark Fantasy"],
@@ -248,9 +246,6 @@ export function TavolaEditor({
                           }}
                           className="text-left flex-1 min-w-0 cursor-pointer"
                         >
-                          <p className="astral-label text-[9px] text-accent-aether">
-                            {member.constellation}
-                          </p>
                           <p className="font-display text-sm font-semibold text-text-starlight truncate">
                             {member.name}
                           </p>
@@ -299,8 +294,7 @@ export function TavolaEditor({
               <ArcaneCard interactive={false} aura="gold" padding="lg" className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-celestial/70 pb-4">
                   <div>
-                    <Badge variant="aether">{activeMember.constellation}</Badge>
-                    <h3 className="font-display text-2xl font-semibold text-text-starlight mt-1">
+                    <h3 className="font-display text-2xl font-semibold text-text-starlight">
                       {activeMember.name}
                     </h3>
                   </div>
@@ -337,23 +331,13 @@ export function TavolaEditor({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FieldInput
-                    label="Costellazione / Ordine"
-                    hint="es. Prima Stella"
-                    value={activeMember.constellation}
-                    onChange={(val) =>
-                      updateActiveMember((m) => ({ ...m, constellation: val }))
-                    }
-                  />
-                  <FieldInput
-                    label="Ruolo al Tavolo"
-                    value={activeMember.tableRole}
-                    onChange={(val) =>
-                      updateActiveMember((m) => ({ ...m, tableRole: val }))
-                    }
-                  />
-                </div>
+                <FieldInput
+                  label="Ruolo al Tavolo"
+                  value={activeMember.tableRole}
+                  onChange={(val) =>
+                    updateActiveMember((m) => ({ ...m, tableRole: val }))
+                  }
+                />
 
                 <FieldTextarea
                   label="Biografia"
@@ -374,7 +358,21 @@ export function TavolaEditor({
                   addLabel="Aggiungi Specialità"
                 />
               </ArcaneCard>
-            ) : null}
+            ) : (
+              <ArcaneCard interactive={false} padding="lg" className="text-center space-y-4">
+                <p className="text-text-mist">
+                  Nessun membro presente. Aggiungine uno nuovo.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleAddMember}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent-gold px-4 py-2 text-xs font-display font-semibold text-bg-void hover:bg-[#ecc065] cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Nuovo Membro</span>
+                </button>
+              </ArcaneCard>
+            )}
           </div>
         </div>
       )}

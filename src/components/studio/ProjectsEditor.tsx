@@ -13,7 +13,6 @@ import {
 import { ArcaneCard } from "@/components/ui/ArcaneCard";
 import { Badge } from "@/components/ui/Badge";
 import {
-  AuraPicker,
   FieldInput,
   FieldSelect,
   FieldShell,
@@ -46,12 +45,10 @@ function createEmptyProject(index: number): ProjectItem {
     emblem: `Progetto ${index + 1}`,
     category: "Zine & Ambientazione",
     title: `Nuovo Progetto ${index + 1}`,
-    format: "PDF & Schede illustrate",
     phase: "Ideazione",
     progress: 15,
     targetRelease: "2027",
     system: "Sistema Agnostico",
-    aura: "gold",
     featured: false,
     draft: true,
     summary: "Breve sintesi visibile nella card del progetto.",
@@ -280,7 +277,7 @@ export function ProjectsEditor({
         {activeProject ? (
           <ArcaneCard
             interactive={false}
-            aura={activeProject.aura}
+            aura="gold"
             padding="lg"
             className="space-y-6"
           >
@@ -422,22 +419,12 @@ export function ProjectsEditor({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FieldInput
-                label="Formato"
-                value={activeProject.format}
-                onChange={(val) =>
-                  updateActiveProject((p) => ({ ...p, format: val }))
-                }
-              />
-              <FieldInput
                 label="Sistema di Gioco"
                 value={activeProject.system}
                 onChange={(val) =>
                   updateActiveProject((p) => ({ ...p, system: val }))
                 }
               />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
               <FieldInput
                 label="Orizzonte di Rilascio"
                 hint="es. Autunno 2026"
@@ -446,50 +433,46 @@ export function ProjectsEditor({
                   updateActiveProject((p) => ({ ...p, targetRelease: val }))
                 }
               />
-              <FieldShell
-                label={`Avanzamento Lavori: ${activeProject.progress}%`}
-              >
-                <div className="flex items-center gap-3 rounded-lg border border-border-celestial bg-bg-panel/85 px-3 py-2">
-                  <input
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={activeProject.progress}
-                    onChange={(e) =>
-                      updateActiveProject((p) => ({
-                        ...p,
-                        progress: Math.min(
-                          100,
-                          Math.max(0, Number(e.target.value) || 0)
-                        ),
-                      }))
-                    }
-                    className="flex-1 accent-[#E2B354] cursor-pointer"
-                  />
-                  <input
-                    type="number"
-                    min={0}
-                    max={100}
-                    value={activeProject.progress}
-                    onChange={(e) =>
-                      updateActiveProject((p) => ({
-                        ...p,
-                        progress: Math.min(
-                          100,
-                          Math.max(0, Number(e.target.value) || 0)
-                        ),
-                      }))
-                    }
-                    className="w-16 rounded border border-border-celestial bg-bg-void px-2 py-1 text-center text-xs text-text-starlight"
-                  />
-                </div>
-              </FieldShell>
             </div>
 
-            <AuraPicker
-              value={activeProject.aura}
-              onChange={(val) => updateActiveProject((p) => ({ ...p, aura: val }))}
-            />
+            <FieldShell
+              label={`Avanzamento Lavori: ${activeProject.progress}%`}
+            >
+              <div className="flex items-center gap-3 rounded-lg border border-border-celestial bg-bg-panel/85 px-3 py-2">
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={activeProject.progress}
+                  onChange={(e) =>
+                    updateActiveProject((p) => ({
+                      ...p,
+                      progress: Math.min(
+                        100,
+                        Math.max(0, Number(e.target.value) || 0)
+                      ),
+                    }))
+                  }
+                  className="flex-1 accent-[#E2B354] cursor-pointer"
+                />
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  value={activeProject.progress}
+                  onChange={(e) =>
+                    updateActiveProject((p) => ({
+                      ...p,
+                      progress: Math.min(
+                        100,
+                        Math.max(0, Number(e.target.value) || 0)
+                      ),
+                    }))
+                  }
+                  className="w-16 rounded border border-border-celestial bg-bg-void px-2 py-1 text-center text-xs text-text-starlight"
+                />
+              </div>
+            </FieldShell>
 
             <FieldTextarea
               label="Riassunto (Card Progetto)"
@@ -728,10 +711,29 @@ export function ProjectsEditor({
             </FieldShell>
           </ArcaneCard>
         ) : (
-          <ArcaneCard interactive={false} padding="lg" className="text-center">
+          <ArcaneCard interactive={false} padding="lg" className="text-center space-y-4">
             <p className="text-text-mist">
               Seleziona un progetto o creane uno nuovo.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleAddProject}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-aether/60 bg-accent-aether/12 px-4 py-2 text-xs font-display font-semibold text-accent-aether hover:bg-accent-aether/20 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Nuovo Progetto</span>
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => onSaveProjects("studio: update projects")}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent-gold px-4 py-2 text-xs font-display font-semibold text-bg-void hover:bg-[#ecc065] disabled:opacity-50 cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                <span>{saving ? "Salvataggio..." : "Salva Progetti"}</span>
+              </button>
+            </div>
           </ArcaneCard>
         )}
       </div>

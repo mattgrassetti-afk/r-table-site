@@ -163,9 +163,6 @@ export default function CollettivoPage() {
                   <div className="flex items-center gap-4">
                     <MemberAstralMedallion initials={initials} index={index} />
                     <div className="space-y-1 min-w-0">
-                      <p className="astral-label text-[10px] text-accent-aether">
-                        {member.constellation}
-                      </p>
                       <h3 className="font-display text-2xl font-semibold text-text-starlight">
                         {member.name}
                       </h3>

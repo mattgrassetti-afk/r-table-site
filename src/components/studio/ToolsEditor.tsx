@@ -74,7 +74,7 @@ function createEmptyTool(index: number, defaultCampaignSlug: string): ToolItem {
     type: "download",
     version: "v1.0",
     system: "Sistema Agnostico",
-    credits: "Collettivo R-Table · CC BY-SA 4.0",
+    credits: "",
     featured: false,
     draft: true,
     relatedCampaignSlug: defaultCampaignSlug,
@@ -495,19 +495,12 @@ export function ToolsEditor({
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FieldInput
                 label="Compatibilità Sistema"
                 value={activeTool.system}
                 onChange={(val) =>
                   updateActiveTool((t) => ({ ...t, system: val }))
-                }
-              />
-              <FieldInput
-                label="Crediti / Licenza"
-                value={activeTool.credits}
-                onChange={(val) =>
-                  updateActiveTool((t) => ({ ...t, credits: val }))
                 }
               />
               <FieldSelect
@@ -663,22 +656,31 @@ export function ToolsEditor({
               addLabel="Aggiungi Passaggio"
               multiline
             />
-
-            <StringListEditor
-              label="Tag Strumento"
-              items={activeTool.tags}
-              onChange={(nextTags) =>
-                updateActiveTool((t) => ({ ...t, tags: nextTags }))
-              }
-              placeholder="Es. Improvvisazione"
-              addLabel="Aggiungi Tag"
-            />
           </ArcaneCard>
         ) : (
-          <ArcaneCard interactive={false} padding="lg" className="text-center">
+          <ArcaneCard interactive={false} padding="lg" className="text-center space-y-4">
             <p className="text-text-mist">
               Seleziona uno strumento o creane uno nuovo.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleAddTool}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-aether/60 bg-accent-aether/12 px-4 py-2 text-xs font-display font-semibold text-accent-aether hover:bg-accent-aether/20 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Nuovo Strumento</span>
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => onSaveTools("studio: update tools")}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent-gold px-4 py-2 text-xs font-display font-semibold text-bg-void hover:bg-[#ecc065] disabled:opacity-50 cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                <span>{saving ? "Salvataggio..." : "Salva Fucina"}</span>
+              </button>
+            </div>
           </ArcaneCard>
         )}
       </div>

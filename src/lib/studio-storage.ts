@@ -80,11 +80,16 @@ async function ghFetch<T = unknown>(
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json",
+      "User-Agent": "r-table-studio",
       ...(init.headers || {}),
     },
   });
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
+    console.error(
+      `[studio-github] API ${res.status} on ${endpoint}:`,
+      errText.slice(0, 400)
+    );
     throw new Error(`GitHub API ${res.status}: ${errText.slice(0, 220)}`);
   }
   return (await res.json()) as T;

@@ -10,6 +10,7 @@ import {
   Layers,
   Lock,
   LogOut,
+  Save,
   Sparkles,
   Users,
 } from "lucide-react";
@@ -201,7 +202,7 @@ export function StudioApp() {
   };
 
   const saveUpdates = async (
-    tabKey: StudioChapterTab,
+    savedTabs: StudioChapterTab[],
     updates: Array<{ chapter: string; data: unknown }>,
     commitLabel: string
   ) => {
@@ -219,7 +220,13 @@ export function StudioApp() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Errore salvataggio");
 
-      setDirtyMap((prev) => ({ ...prev, [tabKey]: false }));
+      setDirtyMap((prev) => {
+        const next = { ...prev };
+        for (const tab of savedTabs) {
+          next[tab] = false;
+        }
+        return next;
+      });
       notify(
         "ok",
         json.mode === "github"
@@ -234,6 +241,42 @@ export function StudioApp() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSaveActiveOrDirty = async () => {
+    const allTabs: StudioChapterTab[] = [
+      "campagne",
+      "fucina",
+      "progetti",
+      "tavola",
+    ];
+    const dirtyTabs = allTabs.filter((t) => dirtyMap[t]);
+    const targetTabs = dirtyTabs.length > 0 ? dirtyTabs : [activeTab];
+
+    const updates: Array<{ chapter: string; data: unknown }> = [];
+    for (const tab of targetTabs) {
+      if (tab === "campagne") {
+        updates.push(
+          { chapter: "campaigns", data: campaigns },
+          { chapter: "campaign-taxonomy", data: taxonomy }
+        );
+      } else if (tab === "fucina") {
+        updates.push({ chapter: "tools", data: tools });
+      } else if (tab === "progetti") {
+        updates.push({ chapter: "projects", data: projects });
+      } else if (tab === "tavola" && tavola) {
+        updates.push({ chapter: "tavola", data: tavola });
+      }
+    }
+
+    if (updates.length === 0) return;
+
+    const commitLabel =
+      targetTabs.length === 1
+        ? `studio: save ${targetTabs[0]}`
+        : "studio: publish studio changes";
+
+    await saveUpdates(targetTabs, updates, commitLabel);
   };
 
   const uploadAsset = async (
@@ -444,14 +487,36 @@ export function StudioApp() {
             </h1>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-lg border border-border-celestial px-3.5 py-2 text-xs text-text-mist hover:border-accent-gold/60 hover:text-text-starlight cursor-pointer"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span>Esci</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {Object.values(dirtyMap).some(Boolean) && (
+              <span className="text-[11px] text-accent-gold">
+                ● Modifiche non salvate
+              </span>
+            )}
+            <button
+              type="button"
+              disabled={saving || loading}
+              onClick={handleSaveActiveOrDirty}
+              className="inline-flex items-center gap-2 rounded-lg bg-accent-gold px-4 py-2 text-xs sm:text-sm font-display font-semibold text-bg-void hover:bg-[#ecc065] disabled:opacity-50 transition-colors cursor-pointer"
+            >
+              <Save className="h-4 w-4" />
+              <span>
+                {saving
+                  ? "Salvataggio..."
+                  : storageMode === "github"
+                  ? "Salva e Pubblica su GitHub"
+                  : "Salva Modifiche"}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 rounded-lg border border-border-celestial px-3.5 py-2 text-xs text-text-mist hover:border-accent-gold/60 hover:text-text-starlight cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Esci</span>
+            </button>
+          </div>
         </div>
 
         {/* Unified Chapter Selector */}
@@ -552,7 +617,7 @@ export function StudioApp() {
               }}
               onSaveAll={(label) =>
                 saveUpdates(
-                  "campagne",
+                  ["campagne"],
                   [
                     { chapter: "campaigns", data: campaigns },
                     { chapter: "campaign-taxonomy", data: taxonomy },
@@ -580,7 +645,7 @@ export function StudioApp() {
               }}
               onSaveTools={(label) =>
                 saveUpdates(
-                  "fucina",
+                  ["fucina"],
                   [{ chapter: "tools", data: tools }],
                   label
                 )
@@ -600,7 +665,7 @@ export function StudioApp() {
               }}
               onSaveProjects={(label) =>
                 saveUpdates(
-                  "progetti",
+                  ["progetti"],
                   [{ chapter: "projects", data: projects }],
                   label
                 )
@@ -619,7 +684,7 @@ export function StudioApp() {
               }}
               onSaveTavola={(label) =>
                 saveUpdates(
-                  "tavola",
+                  ["tavola"],
                   [{ chapter: "tavola", data: tavola }],
                   label
                 )

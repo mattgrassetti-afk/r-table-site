@@ -290,49 +290,6 @@ export function ToggleField({
   );
 }
 
-export function AuraPicker({
-  value,
-  onChange,
-}: {
-  value: "gold" | "aether" | "arcane";
-  onChange: (value: "gold" | "aether" | "arcane") => void;
-}) {
-  const options: Array<{
-    id: "gold" | "aether" | "arcane";
-    label: string;
-    dot: string;
-  }> = [
-    { id: "gold", label: "Oro Alchemico", dot: "bg-accent-gold" },
-    { id: "aether", label: "Etere Ciano", dot: "bg-accent-aether" },
-    { id: "arcane", label: "Arcano Viola", dot: "bg-accent-arcane" },
-  ];
-
-  return (
-    <FieldShell label="Aura / Colore Scheda">
-      <div className="grid grid-cols-3 gap-2">
-        {options.map((opt) => {
-          const active = value === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => onChange(opt.id)}
-              className={`flex items-center justify-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all cursor-pointer ${
-                active
-                  ? "border-accent-gold bg-accent-gold/12 text-text-starlight"
-                  : "border-border-celestial bg-bg-void/60 text-text-mist hover:text-text-starlight"
-              }`}
-            >
-              <span className={`h-2.5 w-2.5 rounded-full ${opt.dot}`} />
-              <span className="truncate">{opt.label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </FieldShell>
-  );
-}
-
 export function StringListEditor({
   label,
   hint,

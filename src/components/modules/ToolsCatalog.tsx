@@ -33,7 +33,6 @@ export function ToolsCatalog({ tools }: { tools: ToolItem[] }) {
         tool.description,
         tool.system,
         tool.format,
-        ...tool.tags,
       ]
         .join(" ")
         .toLowerCase();

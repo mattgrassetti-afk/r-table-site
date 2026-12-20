@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Compass, Film } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { getCoverImageStyle } from "@/lib/cover-framing";
 import type {
   Campaign,
   CampaignBadgeVariant,
@@ -47,10 +48,11 @@ export function CampaignShowcase({
           statusOptions
         );
 
+        const aura = campaign.aura ?? "gold";
         const glowClass =
-          campaign.aura === "gold"
+          aura === "gold"
             ? "hover:border-accent-gold/55 hover:shadow-[0_0_32px_rgba(226,179,84,0.16)]"
-            : campaign.aura === "aether"
+            : aura === "aether"
             ? "hover:border-accent-aether/55 hover:shadow-[0_0_32px_rgba(56,214,196,0.16)]"
             : "hover:border-accent-arcane/55 hover:shadow-[0_0_32px_rgba(139,92,246,0.18)]";
 
@@ -71,7 +73,12 @@ export function CampaignShowcase({
                 <img
                   src={campaign.coverImage}
                   alt={`Illustrazione della campagna ${campaign.title}`}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  style={getCoverImageStyle({
+                    position: campaign.coverPosition,
+                    zoom: campaign.coverZoom,
+                    fit: campaign.coverFit,
+                  })}
+                  className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               </div>
               <div

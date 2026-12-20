@@ -23,6 +23,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  if (projects.length === 0) return [{ id: "__empty__" }];
   return projects.map((project) => ({ id: project.id }));
 }
 
@@ -87,9 +88,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <h1 className="text-gold-gradient">{project.title}</h1>
-            <p className="text-sm sm:text-base text-accent-aether/90">
-              {project.format}
-            </p>
             <p className="text-base md:text-lg text-text-mist max-w-[65ch] leading-relaxed">
               {project.longDescription}
             </p>
@@ -117,7 +115,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="lg:col-span-7 space-y-8">
             <ArcaneCard
               interactive={false}
-              aura={project.aura}
+              aura={project.aura ?? "gold"}
               padding="lg"
               className="space-y-5"
             >

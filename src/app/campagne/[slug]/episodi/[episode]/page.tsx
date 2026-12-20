@@ -29,12 +29,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return campaigns.flatMap((campaign) =>
+  const params = campaigns.flatMap((campaign) =>
     campaign.episodes.map((ep) => ({
       slug: campaign.slug,
       episode: String(ep.number),
     }))
   );
+  if (params.length === 0) return [{ slug: "__empty__", episode: "0" }];
+  return params;
 }
 
 export async function generateMetadata({
@@ -143,7 +145,7 @@ export default async function EpisodeDetailPage({ params }: PageProps) {
           <div className="lg:col-span-7 space-y-8">
             <ArcaneCard
               interactive={false}
-              aura={campaign.aura}
+              aura={campaign.aura ?? "gold"}
               padding="lg"
               className="space-y-4"
             >

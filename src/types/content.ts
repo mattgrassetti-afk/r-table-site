@@ -63,7 +63,10 @@ export interface Campaign {
   atmosphereSystemTags?: string[];
   episodesCount: number;
   coverImage: string;
-  aura: "gold" | "aether" | "arcane";
+  coverPosition?: string;
+  coverZoom?: number;
+  coverFit?: "cover" | "contain";
+  aura?: "gold" | "aether" | "arcane";
   synopsis: string;
   themes: string[];
   cast: CastMember[];
@@ -92,7 +95,7 @@ export interface ToolItem {
   type: ToolType;
   version: string;
   system: string;
-  credits: string;
+  credits?: string;
   featured: boolean;
   draft?: boolean;
   relatedCampaignSlug: string;
@@ -102,7 +105,7 @@ export interface ToolItem {
   interactiveUrl?: string;
   includedContents?: string[];
   sessionGuide: string[];
-  tags: string[];
+  tags?: string[];
 }
 
 export type ProjectPhase =
@@ -127,12 +130,12 @@ export interface ProjectItem {
   emblem: string;
   category: string;
   title: string;
-  format: string;
+  format?: string;
   phase: ProjectPhase;
   progress: number;
   targetRelease: string;
   system: string;
-  aura: "gold" | "aether" | "arcane";
+  aura?: "gold" | "aether" | "arcane";
   featured: boolean;
   draft?: boolean;
   summary: string;
@@ -144,7 +147,7 @@ export interface ProjectItem {
 
 export interface CollectiveMember {
   id: string;
-  constellation: string;
+  constellation?: string;
   name: string;
   tableRole: string;
   specialties: string[];
